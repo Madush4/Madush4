@@ -55,8 +55,8 @@
 <img src="./img/section-06.svg" width="100%" alt="06 — GitHub activity">
 
 <p align="center">
-  <img height="165" src="https://github-readme-stats.vercel.app/api?username=Madush4&show_icons=true&include_all_commits=true&count_private=true&border_radius=16&bg_color=FFFFFF&title_color=166534&text_color=33443A&icon_color=16A34A&ring_color=16A34A&border_color=DCEBE1" alt="GitHub stats">
-  <img height="165" src="https://github-readme-stats.vercel.app/api/top-langs/?username=Madush4&layout=compact&langs_count=8&border_radius=16&bg_color=FFFFFF&title_color=166534&text_color=33443A&border_color=DCEBE1" alt="Most used languages">
+  <img height="165" src="./img/github-stats.svg" alt="GitHub stats">
+  <img height="165" src="./img/top-langs.svg" alt="Most used languages">
 </p>
 
 <p align="center">
