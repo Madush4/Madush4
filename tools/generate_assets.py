@@ -39,7 +39,7 @@ def hero():
     W, H = 1200, 470
     cx, cy, r = 940, 228, 124
     px, py, pw, ph = 818, 86, 244, 284
-    chip_specs = [("React", 1088, 104, 0.0), ("FastAPI", 1092, 214, 0.8), ("PyTorch", 680, 150, 1.6), ("ESP32", 1096, 318, 2.4)]
+    chip_specs = [("React", 1070, 104, 0.0), ("FastAPI", 1056, 214, 0.8), ("PyTorch", 680, 150, 1.6), ("ESP32", 1070, 318, 2.4)]
     chips = ""
     for i, (lbl, x, y, d) in enumerate(chip_specs):
         w = W_(lbl, 16, 0.6) + 46
@@ -103,7 +103,7 @@ def hero():
 <rect x="{px-22}" y="{py+4}" width="{pw}" height="{ph}" rx="28" fill="url(#dots2)"/></g>
 <rect x="{px-8}" y="{py-8}" width="{pw+16}" height="{ph+16}" rx="30" fill="{T['bg']}" filter="url(#sh2)"/>
 <image x="{px}" y="{py}" width="{pw}" height="{ph}" clip-path="url(#face)" preserveAspectRatio="xMidYMid slice" href="data:image/jpeg;base64,{FACE}" xlink:href="data:image/jpeg;base64,{FACE}"/>
-<g clip-path="url(#face)"><rect class="scan" x="{px}" y="{py-40}" width="{pw}" height="40" fill="url(#scan)"/><rect class="scan" x="{px}" y="{py-1}" width="{pw}" height="2" fill="#4ADE80" fill-opacity=".9"/></g>
+<g clip-path="url(#face)"><rect class="scan" x="{px}" y="{py-1}" width="{pw}" height="2" fill="#4ADE80" fill-opacity=".55"/></g>
 <g fill="none" stroke="{T['green']}" stroke-width="4" stroke-linecap="round">
   <path d="M{px-26} {py+14} V{py-26} H{px+14}"/>
   <path d="M{px+pw-14} {py-26} H{px+pw+26} V{py+14}"/>
@@ -429,14 +429,14 @@ def button(key, label, primary):
 # ═════════════════════════════ WRITE ═════════════════════════════
 write("hero.svg", hero())
 for n, t, s in HEADERS:
-    write(f"header-{n}.svg", header(n, t, s))
+    write(f"section-{n}.svg", header(n, t, s))
 write("glance.svg", glance())
 for f, num, k, t, d, tech, ill in PROJECTS:
     write(f"card-{f}.svg", card(num, k, t, d, tech, ill()))
 write("card-logistics.svg", card("01", "Team project · IN2901 · UoM", "Smart Logistics & Delivery Platform",
-      "I lead Team Nexus and own the Dispatch & Fleet Management module, including its cross-module API contract with shipments. Built with supervisor and industry-mentor guidance.",
+      "Built with Team Nexus. I own the Dispatch & Fleet Management module, including its cross-module API contract with shipments, with supervisor and industry-mentor guidance.",
       ["Spring Boot 3", "Java 21", "React + TS", "React Native", "PostgreSQL", "Redis", "RabbitMQ"],
-      ill_logistics(), cta="View organisation", W=1200, H=300, wrap=72, badge="TEAM LEAD", ill_w=236))
+      ill_logistics(), cta="View organisation", W=1200, H=300, wrap=72, badge="IN PROGRESS", ill_w=236))
 write("stack.svg", stack())
 write("skills.svg", bars())
 write("journey.svg", journey())
