@@ -55,12 +55,11 @@
 <img src="./img/section-06.svg" width="100%" alt="06 — GitHub activity">
 
 <p align="center">
-  <img height="165" src="./img/github-stats.svg" alt="GitHub stats">
-  <img height="165" src="./img/top-langs.svg" alt="Most used languages">
+  <img width="49%" src="./img/github-stats.svg" alt="GitHub stats">
+  <img width="49%" src="https://streak-stats.demolab.com?user=Madush4&card_width=495&card_height=195&border_radius=16&background=FFFFFF&border=DCEBE1&stroke=DCEBE1&ring=16A34A&fire=16A34A&currStreakNum=0B1F15&sideNums=0B1F15&currStreakLabel=166534&sideLabels=62756A&dates=62756A" alt="GitHub streak">
 </p>
-
 <p align="center">
-  <img src="https://streak-stats.demolab.com?user=Madush4&border_radius=16&background=FFFFFF&border=DCEBE1&stroke=DCEBE1&ring=16A34A&fire=16A34A&currStreakNum=0B1F15&sideNums=0B1F15&currStreakLabel=166534&sideLabels=62756A&dates=62756A" alt="GitHub streak">
+  <img width="98.6%" src="./img/top-langs.svg" alt="Most used languages">
 </p>
 
 <p align="center">
