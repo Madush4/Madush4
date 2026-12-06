@@ -1,14 +1,14 @@
 
       <svg
-        width="467"
+        width="495"
         height="195"
-        viewBox="0 0 467 195"
+        viewBox="0 0 495 195"
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
         role="img"
         aria-labelledby="descId"
       >
-        <title id="titleId">Madusha Damith&#39;s GitHub Stats, Rank: B-</title>
+        <title id="titleId">GitHub stats, Rank: B-</title>
         <desc id="descId">Total Stars Earned: 1, Total Commits  : 197, Total PRs: 58, Total Issues: 23, Contributed to (last year): 4</desc>
         <style>
           .header {
@@ -117,7 +117,7 @@
           rx="16"
           height="99%"
           stroke="#DCEBE1"
-          width="466"
+          width="494"
           fill="#FFFFFF"
           stroke-opacity="1"
         />
@@ -133,7 +133,7 @@
         y="0"
         class="header"
         data-testid="header"
-      >Madusha Damith&#39;s GitHub Stats</text>
+      >GitHub stats</text>
     </g>
       </g>
     
@@ -144,7 +144,7 @@
         >
           
     <g data-testid="rank-circle"
-          transform="translate(390.5, 47.5)">
+          transform="translate(418.5, 47.5)">
         <circle class="rank-circle-rim" cx="-10" cy="8" r="40" />
         <circle class="rank-circle" cx="-10" cy="8" r="40" />
         <g class="rank-text">
