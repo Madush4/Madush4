@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="124" height="58" viewBox="0 0 124 58" role="img" aria-label="Email">
+<defs><filter id="sh" x="-20%" y="-30%" width="140%" height="170%">
+  <feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#14532D" flood-opacity="0.10"/>
+</filter></defs>
+<style></style>
+<rect x="4" y="2" width="116" height="46" rx="12" fill="#FFFFFF" stroke="#DCEBE1" stroke-width="1.5" filter="url(#sh)"/><g transform="translate(30,25)"><rect x="-10" y="-7" width="20" height="14" rx="2.5" fill="none" stroke="#16A34A" stroke-width="2"/><path d="M-9 -6 L0 1 L9 -6" fill="none" stroke="#16A34A" stroke-width="2" stroke-linejoin="round"/></g><text x="50" y="30.5" font-family="'JetBrains Mono', 'SF Mono', Consolas, 'Liberation Mono', 'Courier New', monospace" font-size="15" font-weight="700" letter-spacing="1.5" fill="#0B1F15">EMAIL</text>
+</svg>

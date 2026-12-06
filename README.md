@@ -1,94 +1,74 @@
-# Hi, I'm Madusha 👋
+<img src="./assets/hero.svg" width="100%" alt="Madusha Damith — Full-Stack · AI/ML Learner · IoT">
 
-Second-year IT undergraduate at the **University of Moratuwa, Sri Lanka**, building toward a career in **Software Engineering & AI/ML**.
+<p align="center">
+  <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=600&size=18&duration=2800&pause=900&color=16A34A&center=true&vCenter=true&width=640&lines=Full-stack+developer+%E2%80%94+React+%C2%B7+Node+%C2%B7+FastAPI;IoT+builder+%E2%80%94+ESP32+%C2%B7+LoRa+%C2%B7+Firebase;AI%2FML+learner+%E2%80%94+Python+%C2%B7+PyTorch;Team+lead+%E2%80%94+Team+Nexus+%40+UoM" alt="Full-stack developer · IoT builder · AI/ML learner · Team lead">
+</p>
 
-I like building full-stack and IoT projects end-to-end — from hardware and backend logic to the interfaces people actually use. Currently deepening my full-stack skills as a foundation for moving into AI/ML engineering.
+<p align="center">
+  <b>Full-stack & IoT developer</b> · IT undergraduate at the <b>University of Moratuwa</b>, Sri Lanka<br>
+  I build products end to end, from hardware and backend logic to the interfaces people actually use.
+</p>
 
----
+<p align="center">
+  <a href="https://madush4.github.io/my-portfolio-v1/"><img src="./assets/btn-portfolio.svg" height="44" alt="Portfolio"></a>
+  <a href="https://www.linkedin.com/in/madushadamith/"><img src="./assets/btn-linkedin.svg" height="44" alt="LinkedIn"></a>
+  <a href="https://www.youtube.com/@maduxlabs"><img src="./assets/btn-youtube.svg" height="44" alt="YouTube"></a>
+  <a href="mailto:madushdamith8@gmail.com"><img src="./assets/btn-email.svg" height="44" alt="Email"></a>
+</p>
 
-### 🛠️ Tech Stack
+<br>
 
-**Languages & Core**
+<img src="./assets/header-01.svg" width="100%" alt="01 — At a glance">
+<img src="./assets/glance.svg" width="100%" alt="Studying IT at the University of Moratuwa · Building full-stack and IoT products · Collaborating on Team Nexus · Exploring AI/ML">
 
-![JavaScript](https://img.shields.io/badge/-JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=black)
-![TypeScript](https://img.shields.io/badge/-TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white)
-![SQL](https://img.shields.io/badge/-SQL-4479A1?style=flat-square&logo=postgresql&logoColor=white)
-![C](https://img.shields.io/badge/-C-A8B9CC?style=flat-square&logo=c&logoColor=black)
-![HTML5](https://img.shields.io/badge/-HTML5-E34F26?style=flat-square&logo=html5&logoColor=white)
-![CSS3](https://img.shields.io/badge/-CSS3-1572B6?style=flat-square&logo=css3&logoColor=white)
+<br><br>
 
-**Frontend**
+<img src="./assets/header-02.svg" width="100%" alt="02 — Selected work">
 
-![React](https://img.shields.io/badge/-React-61DAFB?style=flat-square&logo=react&logoColor=black)
-![React Native](https://img.shields.io/badge/-React%20Native-61DAFB?style=flat-square&logo=react&logoColor=black)
-![Tailwind CSS](https://img.shields.io/badge/-TailwindCSS-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white)
-
-**Backend & Data**
-
-![Node.js](https://img.shields.io/badge/-Node.js-339933?style=flat-square&logo=nodedotjs&logoColor=white)
-![Express](https://img.shields.io/badge/-Express-000000?style=flat-square&logo=express&logoColor=white)
-![Firebase](https://img.shields.io/badge/-Firebase-FFCA28?style=flat-square&logo=firebase&logoColor=black)
-![PostgreSQL](https://img.shields.io/badge/-PostgreSQL-4169E1?style=flat-square&logo=postgresql&logoColor=white)
-![SQLite](https://img.shields.io/badge/-SQLite-003B57?style=flat-square&logo=sqlite&logoColor=white)
-
-**AI & APIs**
-
-![Gemini API](https://img.shields.io/badge/-Gemini%20API-8E75B2?style=flat-square&logo=googlegemini&logoColor=white)
-![Claude API](https://img.shields.io/badge/-Claude%20API-D97757?style=flat-square&logo=anthropic&logoColor=white)
-![GitHub API](https://img.shields.io/badge/-GitHub%20API-181717?style=flat-square&logo=github&logoColor=white)
-
-**Tools**
-
-![Git](https://img.shields.io/badge/-Git-F05032?style=flat-square&logo=git&logoColor=white)
-![Arduino](https://img.shields.io/badge/-Arduino-00979D?style=flat-square&logo=arduino&logoColor=white)
-
-
----
-
-### 🚀 Featured Projects
-
-#### 📊 DevPulse
-A tool that generates instant analytics for any developer — just enter a GitHub username and get a breakdown of their activity, repositories, languages, and contribution patterns, with AI-generated insights on top.
-- Pulls live data from the **GitHub API**
-- Uses the **Gemini API** to generate readable, AI-powered summaries of a developer's profile
-- Backend built with **Node.js**, **Express**, and **SQLite** for storage
-- Frontend built with **React**
-
-#### 🐘 Elephant Guard
-A wildlife alert system that detects elephant movement near communities and sends real-time sighting alerts.
-- **ESP32** + **LoRa** hardware nodes for long-range sighting detection between sender/receiver units
-- **Firebase Realtime Database** for live data sync, with auto-reset logic for stale tower states
-- Aggregates duplicate community sighting reports into a single alert
-- Companion **React Native/Expo** app for viewing and reporting sightings
-- Built collaboratively using Git workflows with a team
-
-#### 🏛️ SmartGov
-A civic services platform connecting citizens with local government institutions.
-- **React Native** citizen-facing mobile app
-- **React + TypeScript + Tailwind** admin web panel with role-based access (Super Admin / Institution Admin views)
-- District-based admin routing and unified service types across institutions
-- Real-time, institution-scoped alert notifications
-- **Firebase** backend, including Firebase Auth with persistent sessions on mobile
-
-#### 🚚 Smart Logistics & Delivery Operations Platform
-A year-long university software engineering project (IN2901) — a dispatch and fleet management system built as part of a larger logistics platform.
-- Leading a team of developers (Team Nexus) as part of this project
-- Owns the **Dispatch & Fleet Management** module, coordinating a cross-module API contract with the shipment module
-- Stack: **Spring Boot 3 / Java 21**, **React + TypeScript**, **React Native/Expo**, **PostgreSQL**, **Redis**, **RabbitMQ**
-- Built with supervisor and industry-mentor guidance, including a formal SRS and MoSCoW-based MVP scoping
-
----
-
-### 🎯 Goals
-
-Working toward a software engineering internship by **February 2027**, using full-stack development as the foundation for a long-term path into **AI/ML engineering**.
-
----
-
-### 📫 Reach Me
+<a href="https://github.com/TEAM-NEXUS-UOM"><img src="./assets/card-logistics.svg" width="100%" alt="Smart Logistics & Delivery Platform — Team Lead"></a>
 
 <p>
-<a href="https://madush4.github.io/my-portfolio-v1/"><img src="https://img.shields.io/badge/-Portfolio-3f8cff?style=flat-square&logo=github&logoColor=white" alt="Portfolio"/></a>
-<a href="https://www.linkedin.com/in/madushadamith/"><img src="https://img.shields.io/badge/-LinkedIn-0077B5?style=flat-square&logo=linkedin&logoColor=white" alt="LinkedIn"/></a>
-<a href="mailto:madushdamith8@gmail.com"><img src="https://img.shields.io/badge/-Email-D14836?style=flat-square&logo=gmail&logoColor=white" alt="Email"/></a>
+  <a href="https://github.com/Madush4/FlashGig"><img src="./assets/card-flashgig.svg" width="49%" alt="FlashGig"></a>
+  <a href="https://github.com/Madush4/DevPulse"><img src="./assets/card-devpulse.svg" width="49%" alt="DevPulse"></a>
+  <a href="https://github.com/Madush4/Smart-Elephant-Detective-Project"><img src="./assets/card-elephant-guard.svg" width="49%" alt="Elephant Guard"></a>
+  <!-- TODO: replace with the SmartGov repo URL -->
+  <a href="https://github.com/Madush4?tab=repositories"><img src="./assets/card-smartgov.svg" width="49%" alt="SmartGov"></a>
 </p>
+
+<br>
+
+<img src="./assets/header-03.svg" width="100%" alt="03 — Tech stack">
+<img src="./assets/stack.svg" width="100%" alt="Frontend: React, React Native, TypeScript, Tailwind CSS, Vite, Expo. Backend: Node.js, Express, FastAPI, Spring Boot. Data: PostgreSQL, Firebase, SQLite, Redis, RabbitMQ. IoT: ESP32, LoRa, Arduino, C. AI & APIs: Gemini API, Claude API, GitHub API; learning Python and PyTorch.">
+
+<br><br>
+
+<img src="./assets/header-04.svg" width="100%" alt="04 — Skills">
+<img src="./assets/skills.svg" width="100%" alt="Languages: JavaScript 85%, TypeScript 72%, SQL 70%, Java 65%, C 60%, Python 50%. Learning now: Python/NumPy/Pandas 45%, ML fundamentals 35%, PyTorch 25%, Deep Learning 15%.">
+
+<br><br>
+
+<img src="./assets/header-05.svg" width="100%" alt="05 — Journey">
+<img src="./assets/journey.svg" width="100%" alt="Foundation: IT at UoM → Full-stack: web and mobile apps → IoT: full-stack + hardware, ESP32 + LoRa systems → Now: Team Nexus, IN2901 → Next: AI/ML engineering">
+
+<br><br>
+
+<img src="./assets/header-06.svg" width="100%" alt="06 — GitHub activity">
+
+<p align="center">
+  <img height="165" src="https://github-readme-stats.vercel.app/api?username=Madush4&show_icons=true&include_all_commits=true&count_private=true&border_radius=16&bg_color=FFFFFF&title_color=166534&text_color=33443A&icon_color=16A34A&ring_color=16A34A&border_color=DCEBE1" alt="GitHub stats">
+  <img height="165" src="https://github-readme-stats.vercel.app/api/top-langs/?username=Madush4&layout=compact&langs_count=8&border_radius=16&bg_color=FFFFFF&title_color=166534&text_color=33443A&border_color=DCEBE1" alt="Most used languages">
+</p>
+
+<p align="center">
+  <img src="https://streak-stats.demolab.com?user=Madush4&border_radius=16&background=FFFFFF&border=DCEBE1&stroke=DCEBE1&ring=16A34A&fire=16A34A&currStreakNum=0B1F15&sideNums=0B1F15&currStreakLabel=166534&sideLabels=62756A&dates=62756A" alt="GitHub streak">
+</p>
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/Madush4/Madush4/output/snake.svg" width="100%" alt="Contribution snake">
+</p>
+
+<br>
+
+<a href="mailto:madushdamith8@gmail.com"><img src="./assets/footer.svg" width="100%" alt="Let's connect — email Madusha"></a>
+
+<p align="center"><sub>Made in Sri Lanka 🇱🇰 · From sensors to servers to smart systems.</sub></p>

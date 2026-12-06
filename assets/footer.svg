@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1200" height="220" viewBox="0 0 1200 220" role="img" aria-label="Let&#x27;s connect — email Madusha">
+<defs><filter id="sh" x="-20%" y="-30%" width="140%" height="170%">
+  <feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#14532D" flood-opacity="0.10"/>
+</filter><linearGradient id="fg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#16A34A"/><stop offset="1" stop-color="#166534"/></linearGradient>
+<pattern id="fd" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.5" fill="#fff" fill-opacity=".14"/></pattern>
+<clipPath id="fc"><rect x="10" y="10" width="1180" height="192" rx="26"/></clipPath></defs>
+<style>.arrow { animation: ar 2.2s ease-in-out infinite; } @keyframes ar { 0%,100% { transform: translateX(0); } 50% { transform: translateX(5px); } }</style>
+<rect x="10" y="10" width="1180" height="192" rx="26" fill="url(#fg)" filter="url(#sh)"/>
+<g clip-path="url(#fc)"><rect x="700" width="500" height="220" fill="url(#fd)"/><circle cx="1110" cy="40" r="140" fill="#fff" fill-opacity=".06"/><circle cx="1150" cy="200" r="90" fill="#fff" fill-opacity=".05"/></g>
+<text x="56" y="72" font-family="'JetBrains Mono', 'SF Mono', Consolas, 'Liberation Mono', 'Courier New', monospace" font-size="15" letter-spacing="2" fill="#BBF7D0">LET'S CONNECT</text>
+<text x="54" y="122" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Inter, Arial, sans-serif" font-size="40" font-weight="800" letter-spacing="-1" fill="#fff">Have an idea or a project in mind?</text>
+<text x="56" y="160" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Inter, Arial, sans-serif" font-size="20" fill="#DCFCE7">I'd love to hear about it. Drop me a message.</text>
+<g transform="translate(860,86)">
+  <rect width="290" height="56" rx="14" fill="#fff"/>
+  <g transform="translate(34,28)"><rect x="-10" y="-7" width="20" height="14" rx="2.5" fill="none" stroke="#16A34A" stroke-width="2"/><path d="M-9 -6 L0 1 L9 -6" fill="none" stroke="#16A34A" stroke-width="2" stroke-linejoin="round"/></g>
+  <text x="62" y="35" font-family="'JetBrains Mono', 'SF Mono', Consolas, 'Liberation Mono', 'Courier New', monospace" font-size="16" font-weight="700" fill="#166534">Say hello</text>
+  <g class="arrow"><path d="M232 28 h18 M243 20 l8 8 -8 8" fill="none" stroke="#16A34A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></g>
+</g>
+</svg>

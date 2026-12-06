@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="590" height="300" viewBox="0 0 590 300" role="img" aria-label="SmartGov — Connects citizens with local institutions: a mobile app plus a role-based admin panel.">
+<defs><filter id="sh" x="-20%" y="-30%" width="140%" height="170%">
+  <feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#14532D" flood-opacity="0.10"/>
+</filter></defs>
+<style>.zap { animation: zp 2.4s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+.draw { stroke-dasharray: 320; animation: dr 3.5s ease-in-out infinite; }
+.w1,.w2,.w3 { animation: wv 2.4s ease-in-out infinite; } .w2 { animation-delay: .3s; } .w3 { animation-delay: .6s; }
+.ping { animation: pg 2s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+.route { animation: rt 1.6s linear infinite; }
+.arrow { animation: ar 2.4s ease-in-out infinite; }
+@keyframes zp { 0%,100% { transform: scale(1); opacity: 1; } 50% { transform: scale(1.08); opacity: .8; } }
+@keyframes dr { 0% { stroke-dashoffset: 320; } 55%,100% { stroke-dashoffset: 0; } }
+@keyframes wv { 0%,100% { opacity: .25; } 50% { opacity: 1; } }
+@keyframes pg { 0%,100% { transform: scale(1); } 50% { transform: scale(1.15); } }
+@keyframes rt { to { stroke-dashoffset: -26; } }
+@keyframes ar { 0%,100% { transform: translateX(0); } 50% { transform: translateX(4px); } }</style>
+<rect x="10" y="10" width="570" height="276" rx="22" fill="#FFFFFF" stroke="#DCEBE1" stroke-width="1.5" filter="url(#sh)"/>
+<text x="32" y="52" font-family="'JetBrains Mono', 'SF Mono', Consolas, 'Liberation Mono', 'Courier New', monospace" font-size="14" letter-spacing="2" fill="#16A34A">CIVIC TECH · MOBILE + WEB</text>
+<text x="30" y="98" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Inter, Arial, sans-serif" font-size="35" font-weight="800" letter-spacing="-0.8" fill="#0B1F15">SmartGov</text>
+<text x="32" y="140" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Inter, Arial, sans-serif" font-size="17.5" fill="#62756A">Connects citizens with local</text><text x="32" y="165" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Inter, Arial, sans-serif" font-size="17.5" fill="#62756A">institutions: a mobile app plus a</text><text x="32" y="190" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Inter, Arial, sans-serif" font-size="17.5" fill="#62756A">role-based admin panel.</text>
+<line x1="32" y1="218" x2="558" y2="218" stroke="#E7F1EA" stroke-width="1.5"/>
+<rect x="32" y="234" width="39" height="30" rx="8" fill="#F0FDF4" stroke="#CBEBD5" stroke-width="1.2"/><text x="51" y="254" text-anchor="middle" font-family="'JetBrains Mono', 'SF Mono', Consolas, 'Liberation Mono', 'Courier New', monospace" font-size="14" fill="#166534">RN</text><rect x="79" y="234" width="64" height="30" rx="8" fill="#F0FDF4" stroke="#CBEBD5" stroke-width="1.2"/><text x="111" y="254" text-anchor="middle" font-family="'JetBrains Mono', 'SF Mono', Consolas, 'Liberation Mono', 'Courier New', monospace" font-size="14" fill="#166534">React</text><rect x="151" y="234" width="89" height="30" rx="8" fill="#F0FDF4" stroke="#CBEBD5" stroke-width="1.2"/><text x="195" y="254" text-anchor="middle" font-family="'JetBrains Mono', 'SF Mono', Consolas, 'Liberation Mono', 'Courier New', monospace" font-size="14" fill="#166534">Firebase</text>
+<g transform="translate(447,234)">
+  <text x="0" y="20" font-family="'JetBrains Mono', 'SF Mono', Consolas, 'Liberation Mono', 'Courier New', monospace" font-size="15" font-weight="700" fill="#16A34A">View repo</text>
+  <g class="arrow"><path d="M89 15 h12 M96 9 l6 6 -6 6" fill="none" stroke="#16A34A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></g>
+</g>
+<text x="558" y="204" text-anchor="end" font-family="'JetBrains Mono', 'SF Mono', Consolas, 'Liberation Mono', 'Courier New', monospace" font-size="13" fill="#62756A" fill-opacity=".7">05</text>
+<g transform="translate(388,30)"><rect width="170" height="150" rx="14" fill="#FFFFFF" stroke="#DCEBE1" stroke-width="1.5" filter="url(#sh)"/>
+<line x1="0" y1="30" x2="170" y2="30" stroke="#E7F1EA" stroke-width="1.5"/>
+<circle cx="18" cy="15" r="4" fill="#16A34A"/><circle cx="32" cy="15" r="4" fill="#DCEBE1"/><circle cx="46" cy="15" r="4" fill="#DCEBE1"/>
+<path d="M30 74 L85 44 L140 74 Z" fill="#DCFCE7" stroke="#16A34A" stroke-width="3" stroke-linejoin="round"/><rect x="42" y="80" width="10" height="42" rx="2" fill="#16A34A" fill-opacity=".85"/><rect x="64" y="80" width="10" height="42" rx="2" fill="#16A34A" fill-opacity=".85"/><rect x="86" y="80" width="10" height="42" rx="2" fill="#16A34A" fill-opacity=".85"/><rect x="108" y="80" width="10" height="42" rx="2" fill="#16A34A" fill-opacity=".85"/>
+<rect x="30" y="122" width="110" height="10" rx="3" fill="#16A34A"/>
+<circle class="ping" cx="140" cy="48" r="9" fill="#FFFFFF" stroke="#16A34A" stroke-width="2.5"/><circle cx="140" cy="48" r="3.5" fill="#16A34A"/></g>
+</svg>
