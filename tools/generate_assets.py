@@ -132,14 +132,17 @@ def hero():
 
 # ═════════════════════════ SECTION HEADERS ═════════════════════════
 def header(num, title, sub):
-    W, H = 1200, 96
-    tw = W_(title, 34, 0.56)
-    return svg(W, H, f"{num} {title}", f'''
-<rect x="10" y="22" width="52" height="52" rx="14" fill="{T['mint']}"/>
-<text x="36" y="55" text-anchor="middle" font-family="{MONO}" font-size="18" font-weight="700" fill="{T['deep']}">{num}</text>
-<text x="80" y="60" font-family="{SANS}" font-size="34" font-weight="800" letter-spacing="-0.5" fill="{T['ink']}">{esc(title)}</text>
-<line x1="{80+tw+24:.0f}" y1="48" x2="{W-20-W_(sub, 15, 0.6)-24:.0f}" y2="48" stroke="{T['border']}" stroke-width="1.5" stroke-dasharray="3 6"/>
-<text x="{W-20}" y="53" text-anchor="end" font-family="{MONO}" font-size="15" letter-spacing="1.5" fill="{T['muted']}">{esc(sub.upper())}</text>''')
+    W, H = 1200, 104
+    tw = W_(title, 30, 0.56)
+    sw = len(sub) * (14 * 0.6 + 1.5)
+    return svg(W, H, f"{num} {title}", f'''{panel(10, 12, W-20, 76, r=20)}
+<rect x="10" y="12" width="7" height="76" rx="3.5" fill="{T['green']}" clip-path="url(#hc)"/>
+<rect x="34" y="28" width="44" height="44" rx="12" fill="{T['mint']}"/>
+<text x="56" y="56" text-anchor="middle" font-family="{MONO}" font-size="16" font-weight="700" fill="{T['deep']}">{num}</text>
+<text x="96" y="61" font-family="{SANS}" font-size="30" font-weight="800" letter-spacing="-0.5" fill="{T['ink']}">{esc(title)}</text>
+<line x1="{96+tw+24:.0f}" y1="50" x2="{W-34-sw-46:.0f}" y2="50" stroke="{T['border']}" stroke-width="1.5" stroke-dasharray="3 6"/>
+<rect x="{W-34-sw-28:.0f}" y="36" width="{sw+28:.0f}" height="28" rx="14" fill="{T['mint2']}" stroke="#CBEBD5" stroke-width="1.2"/>
+<text x="{W-34-14:.0f}" y="55" text-anchor="end" font-family="{MONO}" font-size="14" letter-spacing="1.5" fill="{T['deep']}">{esc(sub.upper())}</text>''', extra_defs='<clipPath id="hc"><rect x="10" y="12" width="1180" height="76" rx="20"/></clipPath>')
 
 HEADERS = [("01", "At a glance", "who I am"), ("02", "Selected work", "things I've built"),
            ("03", "Tech stack", "what I build with"), ("04", "Skills", "levels & learning"),
