@@ -43,7 +43,7 @@
 <br><br>
 
 <img src="./img/section-04.svg" width="100%" alt="04 — Skills">
-<img src="./img/skills.svg" width="100%" alt="Languages: JavaScript 85%, TypeScript 72%, SQL 70%, Java 65%, C 60%, Python 50%. Learning now: Python/NumPy/Pandas 45%, ML fundamentals 35%, PyTorch 25%, Deep Learning 15%.">
+<img src="./img/skills.svg" width="100%" alt="Languages: JavaScript (advanced), TypeScript, SQL and Java (proficient), C and Python (intermediate). Learning now: Python, NumPy and Pandas (practising), ML fundamentals and PyTorch (building basics), Deep Learning (exploring).">
 
 <br><br>
 
@@ -55,16 +55,14 @@
 <img src="./img/section-06.svg" width="100%" alt="06 — GitHub activity">
 
 <p align="center">
-  <img width="49%" src="./img/github-stats.svg" alt="GitHub stats">
+  <img width="49%" src="https://raw.githubusercontent.com/Madush4/Madush4/output/github-stats.svg" alt="GitHub stats">
   <img width="49%" src="https://streak-stats.demolab.com?user=Madush4&card_width=495&card_height=195&border_radius=16&background=FFFFFF&border=DCEBE1&stroke=DCEBE1&ring=16A34A&fire=16A34A&currStreakNum=0B1F15&sideNums=0B1F15&currStreakLabel=166534&sideLabels=62756A&dates=62756A" alt="GitHub streak">
 </p>
 <p align="center">
-  <img width="98.6%" src="./img/top-langs.svg" alt="Most used languages">
+  <img width="98.6%" src="https://raw.githubusercontent.com/Madush4/Madush4/output/top-langs.svg" alt="Most used languages">
 </p>
 
-<p align="center">
-  <img src="https://raw.githubusercontent.com/Madush4/Madush4/output/snake.svg" width="100%" alt="Contribution snake">
-</p>
+<img src="https://raw.githubusercontent.com/Madush4/Madush4/output/breakout.svg" width="100%" alt="My GitHub contribution map for the last year, played as a game of Breakout">
 
 <br>
 
