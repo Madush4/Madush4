@@ -4,6 +4,7 @@
 
 Standard library only. Active days are the bricks. A brick that is hit grows back
 after REGROW seconds, so the map never empties and stays readable at any moment.
+Behind the bricks, matrix-style 0s and 1s rain through the empty days.
 The game is simulated here once; the SVG only replays it with CSS keyframes.
 """
 import argparse, datetime as dt, html, json, math, os, random, sys, urllib.request
@@ -21,6 +22,11 @@ GRID_TOP = 106
 TOP_WALL = GRID_TOP - 4
 PADDLE_Y, PADDLE_W, PADDLE_H = 308, 112, 10
 BALL_R = 7
+
+# ───────────── matrix rain ─────────────
+RAIN = "#4ADE80"
+RAIN_OPACITY = 0.62                    # brightest digit; lower it for a quieter background
+DROP = 9                               # length of a falling streak in rows
 
 # ───────────── game ─────────────
 SPEED = 400.0                          # px per second
@@ -124,6 +130,41 @@ def pct(t, total):
     return f"{100 * t / total:.2f}".rstrip("0").rstrip(".") + "%"
 
 
+def rain(gx, pitch, size, cols, busy, seed):
+    """Fixed 0/1 digits, one per map square, lit up by streaks of light falling down each column.
+
+    The digits sit on the same lattice as the calendar, so they only ever show inside empty
+    squares and in the free space around the map. busy: text boxes (x0, y0, x1, y1) to leave clear.
+    """
+    rnd = random.Random(f"rain-{seed}")
+    first, last = -math.floor((GRID_TOP - 20) / pitch), math.floor((H - 26 - GRID_TOP) / pitch)
+    rows = ""
+    for r in range(first, last + 1):
+        y = GRID_TOP + r * pitch
+        xs = []
+        for c in range(cols):
+            x = gx + c * pitch
+            if not any(x < x1 and x + size > x0 and y < y1 and y + size > y0 for x0, y0, x1, y1 in busy):
+                xs.append(f"{x + size / 2:.0f}")
+        if xs:
+            digits = "".join(rnd.choice("01") for _ in xs)
+            rows += f'<text x="{" ".join(xs)}" y="{y + size / 2 + 4.6:.1f}">{digits}</text>'
+    # a streak moves one whole row per step, so no digit is ever cut in half
+    top, steps, drops = GRID_TOP + first * pitch - 2, last - first + 1 + DROP, ""
+    for c in range(cols):
+        dur = rnd.uniform(3.6, 8.5)
+        drops += (f'<rect class="r" style="animation-duration:{dur:.1f}s;animation-delay:-{rnd.uniform(0, dur):.1f}s" '
+                  f'x="{gx + c * pitch - 2:.1f}" y="{top - DROP * pitch:.1f}" width="{pitch:.1f}" height="{DROP * pitch:.1f}" fill="url(#drop)"/>')
+    defs = (f'<linearGradient id="drop" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/>'
+            f'<stop offset="{(DROP - 1) / DROP:.3f}" stop-color="#fff" stop-opacity=".55"/>'
+            f'<stop offset="{(DROP - 1) / DROP:.3f}" stop-color="#fff"/><stop offset="1" stop-color="#fff"/></linearGradient>'
+            f'<mask id="rain" maskUnits="userSpaceOnUse" x="0" y="0" width="{W}" height="{H}">{drops}</mask>')
+    css = f"@keyframes fall{{to{{transform:translateY({steps * pitch:.1f}px)}}}}.r{{animation:fall 8s steps({steps}) infinite}}"
+    body = (f'<g mask="url(#rain)"><g font-family="{MONO}" font-size="13" font-weight="700" text-anchor="middle" '
+            f'fill="{RAIN}" fill-opacity="{RAIN_OPACITY}">{rows}</g></g>')
+    return defs, css, body
+
+
 def render(user, days, months, total, cols, seed):
     pitch = min(22.0, (RIGHT - LEFT + 4) / cols)
     size = pitch - 4
@@ -150,11 +191,11 @@ def render(user, days, months, total, cols, seed):
     per = {}
     for t, k in hits:
         per.setdefault(k, []).append(t)
-    cells = []
+    empty, cells = [], []
     for (c, r), lv in sorted(days.items()):
         bx, by = at((c, r))
         base = f'x="{bx:.1f}" y="{by:.1f}" width="{size:.1f}" height="{size:.1f}" rx="4"'
-        cells.append(f'<rect {base} fill="{LEVELS[0]}"/>')
+        empty.append(f'<rect {base} fill="{LEVELS[0]}"/>')
         if not lv:
             continue
         name = ""
@@ -185,6 +226,10 @@ def render(user, days, months, total, cols, seed):
         digits += f'<g class="d" style="animation-name:d{place}">{strip}</g>'
 
     active = len(bricks)
+    busy = [(LEFT - 6, 36, 300, 72), (RIGHT - 130, 36, RIGHT, 72),                          # header
+            (LEFT - 6, 326, 540, 356), (RIGHT - 210, 326, RIGHT, 356)]                      # footer
+    busy += [(gx + c * pitch - 4, GRID_TOP - 30, gx + c * pitch + 32, GRID_TOP - 6) for c, _ in months]
+    rain_defs, rain_css, rain_body = rain(gx, pitch, size, cols, busy, seed)
     label = f"Breakout on {user}'s contribution map: {active} active days, {total} contributions in the last year"
     month_row = "".join(f'<text x="{gx + c * pitch:.1f}" y="{GRID_TOP - 14}">{m}</text>' for c, m in months)
     lx = RIGHT - 5 * 21 - 42
@@ -198,10 +243,13 @@ def render(user, days, months, total, cols, seed):
 .ball{{animation-name:ball}}
 .pad{{animation-name:pad;animation-timing-function:ease-in-out}}
 {"".join(css)}
+{rain_css}
 @media (prefers-reduced-motion:reduce){{*{{animation:none!important}}}}
 </style>
-<defs><clipPath id="score"><rect x="{RIGHT - 3 * dw - 2}" y="39" width="{3 * dw + 4}" height="24"/></clipPath></defs>
+<defs><clipPath id="score"><rect x="{RIGHT - 3 * dw - 2}" y="39" width="{3 * dw + 4}" height="24"/></clipPath>{rain_defs}</defs>
 <rect x="10" y="10" width="{W - 20}" height="{H - 20}" rx="22" fill="{C['card']}" stroke="{C['border']}" stroke-width="1.5"/>
+{"".join(empty)}
+{rain_body}
 <circle cx="48" cy="52" r="6" fill="{C['green']}"/><circle cx="68" cy="52" r="6" fill="#2B4A39"/><circle cx="88" cy="52" r="6" fill="#2B4A39"/>
 <g font-family="{MONO}">
 <text x="112" y="58" font-size="18" font-weight="600" fill="{C['ink']}"><tspan fill="{C['green']}">$</tspan> play breakout</text>
