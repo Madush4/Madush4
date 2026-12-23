@@ -1,20 +1,12 @@
 """Breakout played on a GitHub contribution calendar, as one self-contained animated SVG.
 
-    GITHUB_TOKEN=... python tools/generate_breakout.py --user Madush4 --out dist/breakout.svg
-
-Standard library only. Active days are the bricks. A brick that is hit grows back
-after REGROW seconds, so the map never empties and stays readable at any moment.
-Behind the bricks, matrix-style 0s and 1s rain through the empty days.
-The game is simulated here once; the SVG only replays it with CSS keyframes.
+Active days are the bricks. A brick that is hit grows back after REGROW seconds, so the map
+never empties and stays readable at any moment. The game is simulated here once; the SVG only
+replays it with CSS keyframes. Run it through tools/generate_live.py; colours are in tools/theme.py.
 """
-import argparse, datetime as dt, html, json, math, os, random, sys, urllib.request
+import datetime as dt, html, math, random
 
-MONO = "'JetBrains Mono', 'SF Mono', Consolas, 'Liberation Mono', 'Courier New', monospace"
-
-# ───────────── look ─────────────
-C = dict(card="#0B1F15", border="#1D4A31", ink="#FFFFFF", muted="#9DBBA9", green="#4ADE80",
-         ball="#FBBF24", flash="#FDE68A", paddle="#22C55E")
-LEVELS = ["#173523", "#1F9A4C", "#34D06F", "#86EFAC", "#E3FCEB"]      # none → busiest day
+from theme import MONO, REDUCE, rain
 
 W, H = 1200, 384
 LEFT, RIGHT = 42, 1158                 # the walls of the court
@@ -23,11 +15,6 @@ TOP_WALL = GRID_TOP - 4
 PADDLE_Y, PADDLE_W, PADDLE_H = 308, 112, 10
 BALL_R = 7
 
-# ───────────── matrix rain ─────────────
-RAIN = "#4ADE80"
-RAIN_OPACITY = 0.62                    # brightest digit; lower it for a quieter background
-DROP = 9                               # length of a falling streak in rows
-
 # ───────────── game ─────────────
 SPEED = 400.0                          # px per second
 PLAY = 34.0                            # seconds before the ball is caught
@@ -35,21 +22,7 @@ REGROW = 2.2                           # seconds until a brick is back
 RESET = 2.8                            # paddle carries the ball back to the centre
 TRIES = 60                             # games simulated, the best one is drawn
 
-QUERY = """query($login:String!){user(login:$login){contributionsCollection{contributionCalendar{
-totalContributions weeks{contributionDays{date weekday contributionCount contributionLevel}}}}}}"""
 LEVEL = dict(NONE=0, FIRST_QUARTILE=1, SECOND_QUARTILE=2, THIRD_QUARTILE=3, FOURTH_QUARTILE=4)
-
-
-def fetch(user, token):
-    req = urllib.request.Request(
-        "https://api.github.com/graphql",
-        data=json.dumps({"query": QUERY, "variables": {"login": user}}).encode(),
-        headers={"Authorization": f"Bearer {token}", "Content-Type": "application/json", "User-Agent": "breakout-svg"})
-    with urllib.request.urlopen(req, timeout=30) as r:
-        res = json.load(r)
-    if res.get("errors") or not (res.get("data") or {}).get("user"):
-        sys.exit(f"GitHub API error: {res.get('errors') or 'user not found'}")
-    return res["data"]["user"]["contributionsCollection"]["contributionCalendar"]
 
 
 def parse(cal):
@@ -130,62 +103,30 @@ def pct(t, total):
     return f"{100 * t / total:.2f}".rstrip("0").rstrip(".") + "%"
 
 
-def rain(gx, pitch, size, cols, busy, seed):
-    """Fixed 0/1 digits, one per map square, lit up by streaks of light falling down each column.
-
-    The digits sit on the same lattice as the calendar, so they only ever show inside empty
-    squares and in the free space around the map. busy: text boxes (x0, y0, x1, y1) to leave clear.
-    """
-    rnd = random.Random(f"rain-{seed}")
-    first, last = -math.floor((GRID_TOP - 20) / pitch), math.floor((H - 26 - GRID_TOP) / pitch)
-    rows = ""
-    for r in range(first, last + 1):
-        y = GRID_TOP + r * pitch
-        xs = []
-        for c in range(cols):
-            x = gx + c * pitch
-            if not any(x < x1 and x + size > x0 and y < y1 and y + size > y0 for x0, y0, x1, y1 in busy):
-                xs.append(f"{x + size / 2:.0f}")
-        if xs:
-            digits = "".join(rnd.choice("01") for _ in xs)
-            rows += f'<text x="{" ".join(xs)}" y="{y + size / 2 + 4.6:.1f}">{digits}</text>'
-    # a streak moves one whole row per step, so no digit is ever cut in half
-    top, steps, drops = GRID_TOP + first * pitch - 2, last - first + 1 + DROP, ""
-    for c in range(cols):
-        dur = rnd.uniform(3.6, 8.5)
-        drops += (f'<rect class="r" style="animation-duration:{dur:.1f}s;animation-delay:-{rnd.uniform(0, dur):.1f}s" '
-                  f'x="{gx + c * pitch - 2:.1f}" y="{top - DROP * pitch:.1f}" width="{pitch:.1f}" height="{DROP * pitch:.1f}" fill="url(#drop)"/>')
-    defs = (f'<linearGradient id="drop" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/>'
-            f'<stop offset="{(DROP - 1) / DROP:.3f}" stop-color="#fff" stop-opacity=".55"/>'
-            f'<stop offset="{(DROP - 1) / DROP:.3f}" stop-color="#fff"/><stop offset="1" stop-color="#fff"/></linearGradient>'
-            f'<mask id="rain" maskUnits="userSpaceOnUse" x="0" y="0" width="{W}" height="{H}">{drops}</mask>')
-    css = f"@keyframes fall{{to{{transform:translateY({steps * pitch:.1f}px)}}}}.r{{animation:fall 8s steps({steps}) infinite}}"
-    body = (f'<g mask="url(#rain)"><g font-family="{MONO}" font-size="13" font-weight="700" text-anchor="middle" '
-            f'fill="{RAIN}" fill-opacity="{RAIN_OPACITY}">{rows}</g></g>')
-    return defs, css, body
-
-
-def render(user, days, months, total, cols, seed):
+def render(T, user, days, months, total, cols, seed):
+    C = dict(card=T["bg"], border=T["border"], ink=T["ink"], muted=T["muted"], green=T["green"],
+             ball=T["ball"], flash=T["flash"], paddle=T["paddle"])
+    LEVELS = T["levels"]
     pitch = min(22.0, (RIGHT - LEFT + 4) / cols)
     size = pitch - 4
     gx = LEFT + (RIGHT - LEFT - (cols * pitch - 4)) / 2
     at = lambda k: (gx + k[0] * pitch, GRID_TOP + k[1] * pitch)
     bricks = {k: at(k) for k, lv in days.items() if lv}
     path, paddle, hits, t_end, hold = best_game(bricks, (pitch, size), seed)
-    T = t_end + RESET
+    loop = t_end + RESET
     css = []
 
     # ball: straight lines between bounces, then carried home on the paddle
     x0, y0 = W / 2, PADDLE_Y - BALL_R
     move = lambda x, y=0: f"transform:translate({x:.1f}px,{y:.1f}px)"
-    kf = [f"{pct(t, T)}{{{move(x - x0, y - y0)}}}" for t, x, y in path[:-1]]
+    kf = [f"{pct(t, loop)}{{{move(x - x0, y - y0)}}}" for t, x, y in path[:-1]]
     t, x, y = path[-1]
-    kf.append(f"{pct(t, T)}{{{move(x - x0)};animation-timing-function:ease-in-out}}")
-    kf.append(f"{pct(T - .5, T)},100%{{{move(0)}}}")
+    kf.append(f"{pct(t, loop)}{{{move(x - x0)};animation-timing-function:ease-in-out}}")
+    kf.append(f"{pct(loop - .5, loop)},100%{{{move(0)}}}")
     css.append("@keyframes ball{" + "".join(kf) + "}")
-    kf = [f"{pct(t, T)}{{{move(px - W / 2)}}}" for t, px in paddle]
+    kf = [f"{pct(t, loop)}{{{move(px - W / 2)}}}" for t, px in paddle]
     # the ball rests off-centre when it is caught, and slides to the middle on the way back
-    css.append("@keyframes pad{" + "".join(kf) + f"{pct(T - .5, T)},100%{{{move(0)}}}}}")
+    css.append("@keyframes pad{" + "".join(kf) + f"{pct(loop - .5, loop)},100%{{{move(0)}}}}}")
 
     # bricks
     per = {}
@@ -204,9 +145,9 @@ def render(user, days, months, total, cols, seed):
             on, off = "transform:scale(1);opacity:1", "transform:scale(.2);opacity:0"
             k = [f"0%{{{on}}}"]
             for t in per[c, r]:
-                k += [f"{pct(t, T)}{{{on};fill:{LEVELS[lv]}}}", f"{pct(t + .03, T)}{{{on};fill:{C['flash']}}}",
-                      f"{pct(t + .22, T)}{{{off};fill:{C['flash']}}}", f"{pct(t + REGROW - .35, T)}{{{off};fill:{LEVELS[lv]}}}",
-                      f"{pct(t + REGROW, T)}{{{on};fill:{LEVELS[lv]}}}"]
+                k += [f"{pct(t, loop)}{{{on};fill:{LEVELS[lv]}}}", f"{pct(t + .03, loop)}{{{on};fill:{C['flash']}}}",
+                      f"{pct(t + .22, loop)}{{{off};fill:{C['flash']}}}", f"{pct(t + REGROW - .35, loop)}{{{off};fill:{LEVELS[lv]}}}",
+                      f"{pct(t + REGROW, loop)}{{{on};fill:{LEVELS[lv]}}}"]
             css.append(f"@keyframes {name}{{{''.join(k)}100%{{{on}}}}}")
             css.append(f".{name}{{animation-name:{name}}}")
         cells.append(f'<rect class="{("b " + name).strip()}" {base} fill="{LEVELS[lv]}"/>')
@@ -218,9 +159,9 @@ def render(user, days, months, total, cols, seed):
         for i, (t, _) in enumerate(hits, 1):
             d = i // 10 ** place % 10
             if d != prev:
-                steps.append(f"{pct(t, T)}{{transform:translateY({-24 * d}px)}}")
+                steps.append(f"{pct(t, loop)}{{transform:translateY({-24 * d}px)}}")
                 prev = d
-        css.append(f"@keyframes d{place}{{{''.join(steps)}{pct(T - .5, T)},100%{{transform:translateY(0)}}}}")
+        css.append(f"@keyframes d{place}{{{''.join(steps)}{pct(loop - .5, loop)},100%{{transform:translateY(0)}}}}")
         dx = RIGHT - dw / 2 - place * dw
         strip = "".join(f'<text x="{dx:.1f}" y="{58 + 24 * n}">{n}</text>' for n in range(10))
         digits += f'<g class="d" style="animation-name:d{place}">{strip}</g>'
@@ -229,7 +170,12 @@ def render(user, days, months, total, cols, seed):
     busy = [(LEFT - 6, 36, 300, 72), (RIGHT - 130, 36, RIGHT, 72),                          # header
             (LEFT - 6, 326, 540, 356), (RIGHT - 210, 326, RIGHT, 356)]                      # footer
     busy += [(gx + c * pitch - 4, GRID_TOP - 30, gx + c * pitch + 32, GRID_TOP - 6) for c, _ in months]
-    rain_defs, rain_css, rain_body = rain(gx, pitch, size, cols, busy, seed)
+    # the background digits share the calendar's lattice, so they sit inside empty squares and never cross a gap
+    half = size / 2
+    rows = range(-math.floor((GRID_TOP - 20) / pitch), math.floor((H - 26 - GRID_TOP) / pitch) + 1)
+    rain_defs, rain_css, rain_body = rain(
+        T, [gx + c * pitch + half for c in range(cols)], [GRID_TOP + r * pitch + half for r in rows], seed,
+        skip=lambda x, y: any(x - half < x1 and x + half > x0 and y - half < y1 and y + half > y0 for x0, y0, x1, y1 in busy))
     label = f"Breakout on {user}'s contribution map: {active} active days, {total} contributions in the last year"
     month_row = "".join(f'<text x="{gx + c * pitch:.1f}" y="{GRID_TOP - 14}">{m}</text>' for c, m in months)
     lx = RIGHT - 5 * 21 - 42
@@ -237,20 +183,20 @@ def render(user, days, months, total, cols, seed):
     return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" aria-label="{html.escape(label, quote=True)}">
 <title>{html.escape(label)}</title>
 <style>
-.b,.d,.ball,.pad{{animation:{T:.2f}s linear infinite}}
+.b,.d,.ball,.pad{{animation:{loop:.2f}s linear infinite}}
 .b{{transform-box:fill-box;transform-origin:center}}
 .d{{animation-timing-function:step-end}}
 .ball{{animation-name:ball}}
 .pad{{animation-name:pad;animation-timing-function:ease-in-out}}
 {"".join(css)}
 {rain_css}
-@media (prefers-reduced-motion:reduce){{*{{animation:none!important}}}}
+{REDUCE}
 </style>
 <defs><clipPath id="score"><rect x="{RIGHT - 3 * dw - 2}" y="39" width="{3 * dw + 4}" height="24"/></clipPath>{rain_defs}</defs>
-<rect x="10" y="10" width="{W - 20}" height="{H - 20}" rx="22" fill="{C['card']}" stroke="{C['border']}" stroke-width="1.5"/>
+<rect x="10" y="10" width="{W - 20}" height="{H - 20}" rx="16" fill="{C['card']}" fill-opacity="{T['card_op']}" stroke="{C['border']}" stroke-width="1.5"/>
 {"".join(empty)}
 {rain_body}
-<circle cx="48" cy="52" r="6" fill="{C['green']}"/><circle cx="68" cy="52" r="6" fill="#2B4A39"/><circle cx="88" cy="52" r="6" fill="#2B4A39"/>
+<circle cx="48" cy="52" r="6" fill="{C['green']}"/><circle cx="68" cy="52" r="6" fill="{C['border']}"/><circle cx="88" cy="52" r="6" fill="{C['border']}"/>
 <g font-family="{MONO}">
 <text x="112" y="58" font-size="18" font-weight="600" fill="{C['ink']}"><tspan fill="{C['green']}">$</tspan> play breakout</text>
 <text x="{RIGHT - 3 * dw - 12}" y="58" text-anchor="end" font-size="15" letter-spacing="1.5" fill="{C['muted']}">BRICKS</text>
@@ -264,29 +210,5 @@ def render(user, days, months, total, cols, seed):
 <rect class="pad" x="{(W - PADDLE_W) / 2}" y="{PADDLE_Y}" width="{PADDLE_W}" height="{PADDLE_H}" rx="5" fill="{C['paddle']}"/>
 <circle class="ball" cx="{x0}" cy="{y0}" r="{BALL_R}" fill="{C['ball']}"/>
 </svg>
-''', dict(loop=round(T, 1), hits=len(hits), distinct=len(per), active=active,
+''', dict(loop=round(loop, 1), hits=len(hits), distinct=len(per), active=active,
           most_missing=max((sum(0 <= t - u < REGROW for u, _ in hits) for t, _ in hits), default=0))
-
-
-def main():
-    ap = argparse.ArgumentParser()
-    ap.add_argument("--user", default=os.environ.get("GITHUB_REPOSITORY_OWNER"))
-    ap.add_argument("--out", default="dist/breakout.svg")
-    ap.add_argument("--data", help="read a saved contributionCalendar JSON instead of calling the API")
-    a = ap.parse_args()
-    if a.data:
-        cal = json.load(open(a.data, encoding="utf-8"))
-    else:
-        token = os.environ.get("GITHUB_TOKEN")
-        if not (a.user and token):
-            sys.exit("Set --user and GITHUB_TOKEN, or pass --data")
-        cal = fetch(a.user, token)
-    svg, info = render(a.user, *parse(cal), seed=dt.date.today().isoformat())
-    os.makedirs(os.path.dirname(a.out) or ".", exist_ok=True)
-    with open(a.out, "w", encoding="utf-8") as f:
-        f.write(svg)
-    print(a.out, f"{len(svg) / 1024:.0f} KB", info)
-
-
-if __name__ == "__main__":
-    main()

@@ -1,70 +1,25 @@
-<img src="./img/hero.svg" width="100%" alt="Madusha Damith — Full-Stack · AI/ML Learner · IoT">
-
+<!-- Every image is full width and touches the next one, so the matrix background runs through the whole page.
+     Keep images that share a row (25% or 50% wide) on one line without spaces between them. -->
 <p align="center">
-  <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=600&size=18&duration=2800&pause=900&color=16A34A&center=true&vCenter=true&width=640&lines=Full-stack+developer+%E2%80%94+React+%C2%B7+Node+%C2%B7+FastAPI;IoT+builder+%E2%80%94+ESP32+%C2%B7+LoRa+%C2%B7+Firebase;AI%2FML+learner+%E2%80%94+Python+%C2%B7+PyTorch;Logistics+%26+distribution+system+%E2%80%94+Team+Nexus+%40+UoM" alt="Full-stack developer · IoT builder · AI/ML learner · Logistics & distribution system, Team Nexus @ UoM">
+<picture><source media="(prefers-color-scheme: dark)" srcset="./img/dark/hero.svg"><img src="./img/light/hero.svg" width="100%" align="top" alt="Madusha Damith — Full-Stack · AI/ML Learner · IoT"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="./img/dark/intro.svg"><img src="./img/light/intro.svg" width="100%" align="top" alt="Full-stack and IoT developer. IT undergraduate at the University of Moratuwa, Sri Lanka. I build products end to end, from hardware and backend logic to the interfaces people actually use."></picture>
+<a href="https://madush4.github.io/my-portfolio-v1/"><picture><source media="(prefers-color-scheme: dark)" srcset="./img/dark/btn-portfolio.svg"><img src="./img/light/btn-portfolio.svg" width="25%" align="top" alt="Portfolio"></picture></a><a href="https://www.linkedin.com/in/madushadamith/"><picture><source media="(prefers-color-scheme: dark)" srcset="./img/dark/btn-linkedin.svg"><img src="./img/light/btn-linkedin.svg" width="25%" align="top" alt="LinkedIn"></picture></a><a href="https://www.youtube.com/@maduxlabs"><picture><source media="(prefers-color-scheme: dark)" srcset="./img/dark/btn-youtube.svg"><img src="./img/light/btn-youtube.svg" width="25%" align="top" alt="YouTube"></picture></a><a href="mailto:madushdamith8@gmail.com"><picture><source media="(prefers-color-scheme: dark)" srcset="./img/dark/btn-email.svg"><img src="./img/light/btn-email.svg" width="25%" align="top" alt="Email"></picture></a>
+<picture><source media="(prefers-color-scheme: dark)" srcset="./img/dark/section-01.svg"><img src="./img/light/section-01.svg" width="100%" align="top" alt="01 — At a glance"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="./img/dark/glance.svg"><img src="./img/light/glance.svg" width="100%" align="top" alt="Studying IT at the University of Moratuwa · Building full-stack and IoT products · Collaborating on Team Nexus · Exploring AI/ML"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="./img/dark/section-02.svg"><img src="./img/light/section-02.svg" width="100%" align="top" alt="02 — Selected work"></picture>
+<a href="https://github.com/TEAM-NEXUS-UOM"><picture><source media="(prefers-color-scheme: dark)" srcset="./img/dark/card-logistics.svg"><img src="./img/light/card-logistics.svg" width="100%" align="top" alt="Smart Logistics &amp; Delivery Platform — Team Nexus project"></picture></a>
+<a href="https://github.com/Madush4/FlashGig"><picture><source media="(prefers-color-scheme: dark)" srcset="./img/dark/card-flashgig.svg"><img src="./img/light/card-flashgig.svg" width="50%" align="top" alt="FlashGig"></picture></a><a href="https://github.com/Madush4/DevPulse"><picture><source media="(prefers-color-scheme: dark)" srcset="./img/dark/card-devpulse.svg"><img src="./img/light/card-devpulse.svg" width="50%" align="top" alt="DevPulse"></picture></a>
+<picture><source media="(prefers-color-scheme: dark)" srcset="./img/dark/card-elephant-guard.svg"><img src="./img/light/card-elephant-guard.svg" width="50%" align="top" alt="Elephant Guard (private repo)"></picture><picture><source media="(prefers-color-scheme: dark)" srcset="./img/dark/card-smartgov.svg"><img src="./img/light/card-smartgov.svg" width="50%" align="top" alt="SmartGov (private repo)"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="./img/dark/section-03.svg"><img src="./img/light/section-03.svg" width="100%" align="top" alt="03 — Tech stack"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="./img/dark/stack.svg"><img src="./img/light/stack.svg" width="100%" align="top" alt="Frontend: React, React Native, TypeScript, Tailwind CSS, Vite, Expo. Backend: Node.js, Express, FastAPI, Spring Boot. Data: PostgreSQL, Firebase, SQLite, Redis, RabbitMQ. IoT: ESP32, LoRa, Arduino, C. AI and APIs: Gemini API, Claude API, GitHub API; learning Python and PyTorch."></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="./img/dark/section-04.svg"><img src="./img/light/section-04.svg" width="100%" align="top" alt="04 — Skills"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="./img/dark/skills.svg"><img src="./img/light/skills.svg" width="100%" align="top" alt="Languages: JavaScript (advanced), TypeScript, SQL and Java (proficient), C and Python (intermediate). Learning now: Python, NumPy and Pandas (practising), ML fundamentals and PyTorch (building basics), Deep Learning (exploring)."></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="./img/dark/section-05.svg"><img src="./img/light/section-05.svg" width="100%" align="top" alt="05 — Journey"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="./img/dark/journey.svg"><img src="./img/light/journey.svg" width="100%" align="top" alt="Foundation: IT at UoM → Full-stack: web and mobile apps → IoT: full-stack + hardware, ESP32 + LoRa systems → Now: Team Nexus, IN2901 → Next: AI/ML engineering"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="./img/dark/section-06.svg"><img src="./img/light/section-06.svg" width="100%" align="top" alt="06 — GitHub activity"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Madush4/Madush4/output/activity-dark.svg"><img src="https://raw.githubusercontent.com/Madush4/Madush4/output/activity-light.svg" width="100%" align="top" alt="My GitHub numbers, streaks and most used languages"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Madush4/Madush4/output/breakout-dark.svg"><img src="https://raw.githubusercontent.com/Madush4/Madush4/output/breakout-light.svg" width="100%" align="top" alt="My GitHub contribution map for the last year, played as a game of Breakout"></picture>
+<a href="mailto:madushdamith8@gmail.com"><picture><source media="(prefers-color-scheme: dark)" srcset="./img/dark/footer.svg"><img src="./img/light/footer.svg" width="100%" align="top" alt="Let's connect — email Madusha"></picture></a>
 </p>
-
-<p align="center">
-  <b>Full-stack & IoT developer</b> · IT undergraduate at the <b>University of Moratuwa</b>, Sri Lanka<br>
-  I build products end to end, from hardware and backend logic to the interfaces people actually use.
-</p>
-
-<p align="center">
-  <a href="https://madush4.github.io/my-portfolio-v1/"><img src="./img/btn-portfolio.svg" height="44" alt="Portfolio"></a>
-  <a href="https://www.linkedin.com/in/madushadamith/"><img src="./img/btn-linkedin.svg" height="44" alt="LinkedIn"></a>
-  <a href="https://www.youtube.com/@maduxlabs"><img src="./img/btn-youtube.svg" height="44" alt="YouTube"></a>
-  <a href="mailto:madushdamith8@gmail.com"><img src="./img/btn-email.svg" height="44" alt="Email"></a>
-</p>
-
-<br>
-
-<img src="./img/section-01.svg" width="100%" alt="01 — At a glance">
-<img src="./img/glance.svg" width="100%" alt="Studying IT at the University of Moratuwa · Building full-stack and IoT products · Collaborating on Team Nexus · Exploring AI/ML">
-
-<br><br>
-
-<img src="./img/section-02.svg" width="100%" alt="02 — Selected work">
-
-<a href="https://github.com/TEAM-NEXUS-UOM"><img src="./img/card-logistics.svg" width="100%" alt="Smart Logistics & Delivery Platform — Team Nexus project"></a>
-
-<p>
-  <a href="https://github.com/Madush4/FlashGig"><img src="./img/card-flashgig.svg" width="49%" alt="FlashGig"></a>
-  <a href="https://github.com/Madush4/DevPulse"><img src="./img/card-devpulse.svg" width="49%" alt="DevPulse"></a>
-  <img src="./img/card-elephant-guard.svg" width="49%" alt="Elephant Guard (private repo)">
-  <img src="./img/card-smartgov.svg" width="49%" alt="SmartGov (private repo)">
-</p>
-
-<br>
-
-<img src="./img/section-03.svg" width="100%" alt="03 — Tech stack">
-<img src="./img/stack.svg" width="100%" alt="Frontend: React, React Native, TypeScript, Tailwind CSS, Vite, Expo. Backend: Node.js, Express, FastAPI, Spring Boot. Data: PostgreSQL, Firebase, SQLite, Redis, RabbitMQ. IoT: ESP32, LoRa, Arduino, C. AI & APIs: Gemini API, Claude API, GitHub API; learning Python and PyTorch.">
-
-<br><br>
-
-<img src="./img/section-04.svg" width="100%" alt="04 — Skills">
-<img src="./img/skills.svg" width="100%" alt="Languages: JavaScript (advanced), TypeScript, SQL and Java (proficient), C and Python (intermediate). Learning now: Python, NumPy and Pandas (practising), ML fundamentals and PyTorch (building basics), Deep Learning (exploring).">
-
-<br><br>
-
-<img src="./img/section-05.svg" width="100%" alt="05 — Journey">
-<img src="./img/journey.svg" width="100%" alt="Foundation: IT at UoM → Full-stack: web and mobile apps → IoT: full-stack + hardware, ESP32 + LoRa systems → Now: Team Nexus, IN2901 → Next: AI/ML engineering">
-
-<br><br>
-
-<img src="./img/section-06.svg" width="100%" alt="06 — GitHub activity">
-
-<p align="center">
-  <img width="49%" src="https://raw.githubusercontent.com/Madush4/Madush4/output/github-stats.svg" alt="GitHub stats">
-  <img width="49%" src="https://streak-stats.demolab.com?user=Madush4&card_width=495&card_height=195&border_radius=16&background=FFFFFF&border=DCEBE1&stroke=DCEBE1&ring=16A34A&fire=16A34A&currStreakNum=0B1F15&sideNums=0B1F15&currStreakLabel=166534&sideLabels=62756A&dates=62756A" alt="GitHub streak">
-</p>
-<p align="center">
-  <img width="98.6%" src="https://raw.githubusercontent.com/Madush4/Madush4/output/top-langs.svg" alt="Most used languages">
-</p>
-
-<img src="https://raw.githubusercontent.com/Madush4/Madush4/output/breakout.svg" width="100%" alt="My GitHub contribution map for the last year, played as a game of Breakout">
-
-<br>
-
-<a href="mailto:madushdamith8@gmail.com"><img src="./img/footer.svg" width="100%" alt="Let's connect — email Madusha"></a>
 
 <p align="center"><sub>Made in Sri Lanka 🇱🇰 · From sensors to servers to smart systems.</sub></p>

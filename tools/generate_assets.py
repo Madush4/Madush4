@@ -1,18 +1,16 @@
-"""Light-theme (green & white) SVG assets for the Madush4 profile README."""
+"""SVG images for the Madush4 profile README, once per GitHub theme: <out>/dark/*.svg and <out>/light/*.svg.
+
+    python tools/generate_assets.py img
+
+Colours and the matrix background live in tools/theme.py.
+"""
 import base64, textwrap, html, os, sys, glob
 
-OUT = sys.argv[1] if len(sys.argv) > 1 else "assets"
-os.makedirs(OUT, exist_ok=True)
-for f in glob.glob(os.path.join(OUT, "*.svg")):
-    os.remove(f)
+from theme import MONO, SANS, PITCH, REDUCE, THEMES, page_rain
+
+ROOT = sys.argv[1] if len(sys.argv) > 1 else "img"
 FACE = base64.b64encode(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "face_portrait.jpg"), "rb").read()).decode()
-
-SANS = "'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Inter, Arial, sans-serif"
-MONO = "'JetBrains Mono', 'SF Mono', Consolas, 'Liberation Mono', 'Courier New', monospace"
-
-T = dict(bg="#FFFFFF", panel="#F7FBF8", border="#DCEBE1", line="#E7F1EA", ink="#0B1F15", body="#33443A",
-         muted="#62756A", green="#16A34A", deep="#166534", mint="#DCFCE7", mint2="#F0FDF4", track="#E5EFE8",
-         dot="#C4E3CF")
+T, OUT = {}, ROOT                      # both are set per theme at the bottom
 
 def esc(s): return html.escape(s, quote=True)
 def W_(s, size, k=0.53): return len(s) * size * k
@@ -20,23 +18,29 @@ def write(name, svg):
     open(os.path.join(OUT, name), "w", encoding="utf-8").write(svg)
 
 SHADOW = f'''<filter id="sh" x="-20%" y="-30%" width="140%" height="170%">
-  <feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#14532D" flood-opacity="0.10"/>
+  <feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#020A06" flood-opacity="0.14"/>
 </filter>'''
 
 def svg(w, h, label, body, extra_defs="", style=""):
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="{esc(label)}">
-<defs>{SHADOW}{extra_defs}</defs>
-<style>{style}</style>
+    """Every image: transparent, matrix digits edge to edge, content centred on top."""
+    full = -(-h // PITCH) * PITCH
+    rd, rc, rb = page_rain(T, w, full, label)
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="{w}" height="{full}" viewBox="0 0 {w} {full}" role="img" aria-label="{esc(label)}">
+<defs>{SHADOW}{rd}{extra_defs}</defs>
+<style>{rc}{style}{REDUCE}</style>
+{rb}
+<g transform="translate(0,{(full - h) / 2:g})">
 {body}
+</g>
 </svg>'''
 
-def panel(x, y, w, h, r=22, fill=None, shadow=True):
-    return (f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="{r}" fill="{fill or T["bg"]}" stroke="{T["border"]}" stroke-width="1.5"'
-            + (' filter="url(#sh)"' if shadow else '') + '/>')
+def panel(x, y, w, h, r=16, fill=None):
+    return (f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="{r}" fill="{fill or T["bg"]}" fill-opacity="{T["card_op"]}" '
+            f'stroke="{T["border"]}" stroke-width="1.5"/>')
 
 # ═════════════════════════════ HERO ═════════════════════════════
 def hero():
-    W, H = 1200, 470
+    W, H = 1200, 486
     cx, cy, r = 940, 228, 124
     px, py, pw, ph = 818, 86, 244, 284
     chip_specs = [("React", 1070, 104, 0.0), ("FastAPI", 1056, 214, 0.8), ("PyTorch", 680, 150, 1.6), ("ESP32", 1070, 318, 2.4)]
@@ -44,27 +48,24 @@ def hero():
     for i, (lbl, x, y, d) in enumerate(chip_specs):
         w = W_(lbl, 16, 0.6) + 46
         chips += (f'<g class="float" style="animation-delay:{d}s"><g transform="translate({x},{y})">'
-                  f'<rect width="{w:.0f}" height="40" rx="20" fill="{T["bg"]}" stroke="{T["border"]}" stroke-width="1.5" filter="url(#sh)"/>'
+                  f'<rect width="{w:.0f}" height="40" rx="20" fill="{T["panel"]}" stroke="{T["chip"]}" stroke-width="1.5" filter="url(#sh)"/>'
                   f'<circle cx="20" cy="20" r="5" fill="{T["green"]}"/>'
                   f'<text x="33" y="25.5" font-family="{MONO}" font-size="16" font-weight="600" fill="{T["ink"]}">{esc(lbl)}</text></g></g>')
     roles = ""
     x = 64
     for lbl, primary in [("Full-Stack", True), ("AI/ML Learner", False), ("IoT", False)]:
         w = W_(lbl, 17, 0.56) + 40
-        fill, tc, sc = (T["green"], "#FFFFFF", T["green"]) if primary else (T["mint2"], T["deep"], "#BBE5C8")
+        fill, tc, sc = (T["fill"], T["on"], T["fill"]) if primary else (T["mint2"], T["deep"], T["chip"])
         roles += (f'<rect x="{x}" y="314" width="{w:.0f}" height="38" rx="10" fill="{fill}" stroke="{sc}" stroke-width="1.5"/>'
                   f'<text x="{x + w/2:.0f}" y="339" text-anchor="middle" font-family="{SANS}" font-size="17" font-weight="700" fill="{tc}">{esc(lbl)}</text>')
         x += w + 10
-    defs = f'''<radialGradient id="blobA" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#BBF7D0" stop-opacity=".75"/><stop offset="1" stop-color="#BBF7D0" stop-opacity="0"/></radialGradient>
-<radialGradient id="blobB" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#DCFCE7" stop-opacity=".9"/><stop offset="1" stop-color="#DCFCE7" stop-opacity="0"/></radialGradient>
-<pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.5" fill="{T['dot']}"/></pattern>
-<linearGradient id="fade" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".45" stop-color="#fff" stop-opacity=".9"/></linearGradient>
-<mask id="dm"><rect x="520" width="680" height="{H}" fill="url(#fade)"/></mask>
-<clipPath id="card"><rect x="10" y="6" width="{W-20}" height="{H-22}" rx="28"/></clipPath>
+    defs = f'''<radialGradient id="blobA" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="{T['glow']}" stop-opacity="{T['glow_op']}"/><stop offset="1" stop-color="{T['glow']}" stop-opacity="0"/></radialGradient>
+<radialGradient id="blobB" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="{T['glow']}" stop-opacity="{T['glow_op'] * .6:.2f}"/><stop offset="1" stop-color="{T['glow']}" stop-opacity="0"/></radialGradient>
+<clipPath id="card"><rect x="10" y="6" width="{W-20}" height="{H-22}" rx="16"/></clipPath>
 <clipPath id="face"><rect x="{px}" y="{py}" width="{pw}" height="{ph}" rx="24"/></clipPath>
-<linearGradient id="scan" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4ADE80" stop-opacity="0"/><stop offset="1" stop-color="#4ADE80" stop-opacity=".45"/></linearGradient>
+<linearGradient id="scan" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{T['term_accent']}" stop-opacity="0"/><stop offset="1" stop-color="{T['term_accent']}" stop-opacity=".45"/></linearGradient>
 <pattern id="dots2" width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.4" fill="{T['green']}" fill-opacity=".35"/></pattern>
-<filter id="sh2" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="14" stdDeviation="14" flood-color="#14532D" flood-opacity="0.18"/></filter>'''
+<filter id="sh2" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="14" stdDeviation="14" flood-color="#020A06" flood-opacity="0.28"/></filter>'''
     style = f'''.scan {{ animation: sc 4.5s cubic-bezier(.45,0,.55,1) infinite; }}
 .blink {{ animation: bl 1.1s steps(1) infinite; }}
 .tilt {{ transform-origin: {cx}px {cy}px; animation: tl 7s ease-in-out infinite; }}
@@ -77,17 +78,16 @@ def hero():
 @keyframes fl {{ 0%,100% {{ transform: translateY(0); }} 50% {{ transform: translateY(-6px); }} }}
 @keyframes pu {{ 0% {{ opacity: .7; transform: scale(1); }} 100% {{ opacity: 0; transform: scale(2.6); }} }}
 @keyframes tw {{ 0%,100% {{ opacity: .35; transform: scale(.8); }} 50% {{ opacity: 1; transform: scale(1.1); }} }}'''
-    body = f'''<rect x="10" y="6" width="{W-20}" height="{H-22}" rx="28" fill="{T['bg']}" filter="url(#sh)"/>
+    body = f'''<rect x="10" y="6" width="{W-20}" height="{H-22}" rx="16" fill="{T['bg']}" fill-opacity="{T['card_op']}"/>
 <g clip-path="url(#card)">
   <circle cx="{cx}" cy="{cy}" r="330" fill="url(#blobA)"/>
   <circle cx="90" cy="460" r="260" fill="url(#blobB)"/>
-  <rect x="520" width="680" height="{H}" fill="url(#dots)" mask="url(#dm)"/>
 </g>
-<rect x="10" y="6" width="{W-20}" height="{H-22}" rx="28" fill="none" stroke="{T['border']}" stroke-width="1.5"/>
+<rect x="10" y="6" width="{W-20}" height="{H-22}" rx="16" fill="none" stroke="{T['border']}" stroke-width="1.5"/>
 
 <text x="64" y="84" font-family="{MONO}" font-size="20" fill="{T['muted']}"><tspan fill="{T['green']}">~/</tspan>Madush4</text>
 <g transform="translate(200,60)">
-  <rect width="270" height="34" rx="17" fill="{T['mint']}" stroke="#86EFAC" stroke-width="1"/>
+  <rect width="270" height="34" rx="17" fill="{T['mint2']}" stroke="{T['chip']}" stroke-width="1.5"/>
   <circle class="pulse" cx="20" cy="17" r="5" fill="{T['green']}"/><circle cx="20" cy="17" r="5" fill="{T['green']}"/>
   <text x="34" y="22.5" font-family="{SANS}" font-size="15" font-weight="700" fill="{T['deep']}">Currently exploring AI/ML</text>
 </g>
@@ -98,12 +98,12 @@ def hero():
 <text x="64" y="432" font-family="{SANS}" font-size="21" fill="{T['body']}">I build the <tspan font-weight="700" fill="{T['ink']}">whole stack</tspan>.</text>
 
 <!-- layered portrait card -->
-<g transform="rotate(7 {cx} {cy})"><g class="tilt"><rect x="{px+16}" y="{py+12}" width="{pw}" height="{ph}" rx="28" fill="{T['green']}"/></g></g>
-<g transform="rotate(-8 {cx} {cy})"><rect x="{px-22}" y="{py+4}" width="{pw}" height="{ph}" rx="28" fill="#C7F5D6" stroke="#86EFAC" stroke-width="1.5"/>
+<g transform="rotate(7 {cx} {cy})"><g class="tilt"><rect x="{px+16}" y="{py+12}" width="{pw}" height="{ph}" rx="28" fill="{T['solid']}"/></g></g>
+<g transform="rotate(-8 {cx} {cy})"><rect x="{px-22}" y="{py+4}" width="{pw}" height="{ph}" rx="28" fill="{T['mint']}" stroke="{T['chip']}" stroke-width="1.5"/>
 <rect x="{px-22}" y="{py+4}" width="{pw}" height="{ph}" rx="28" fill="url(#dots2)"/></g>
-<rect x="{px-8}" y="{py-8}" width="{pw+16}" height="{ph+16}" rx="30" fill="{T['bg']}" filter="url(#sh2)"/>
+<rect x="{px-8}" y="{py-8}" width="{pw+16}" height="{ph+16}" rx="30" fill="{T['bg']}" stroke="{T['border']}" stroke-width="1.5" filter="url(#sh2)"/>
 <image x="{px}" y="{py}" width="{pw}" height="{ph}" clip-path="url(#face)" preserveAspectRatio="xMidYMid slice" href="data:image/jpeg;base64,{FACE}" xlink:href="data:image/jpeg;base64,{FACE}"/>
-<g clip-path="url(#face)"><rect class="scan" x="{px}" y="{py-1}" width="{pw}" height="2" fill="#4ADE80" fill-opacity=".55"/></g>
+<g clip-path="url(#face)"><rect class="scan" x="{px}" y="{py-1}" width="{pw}" height="2" fill="{T['term_accent']}" fill-opacity=".55"/></g>
 <g fill="none" stroke="{T['green']}" stroke-width="4" stroke-linecap="round">
   <path d="M{px-26} {py+14} V{py-26} H{px+14}"/>
   <path d="M{px+pw-14} {py-26} H{px+pw+26} V{py+14}"/>
@@ -111,16 +111,16 @@ def hero():
   <path d="M{px+14} {py+ph+26} H{px-26} V{py+ph-14}"/>
 </g>
 <g transform="translate({px+pw-86},{py+16})">
-  <rect width="72" height="26" rx="13" fill="#0B1F15" fill-opacity=".78"/>
-  <circle cx="15" cy="13" r="4.5" fill="#4ADE80"><animate attributeName="opacity" values="1;.2;1" dur="1.6s" repeatCount="indefinite"/></circle>
+  <rect width="72" height="26" rx="13" fill="{T['term']}" fill-opacity=".78"/>
+  <circle cx="15" cy="13" r="4.5" fill="{T['term_accent']}"><animate attributeName="opacity" values="1;.2;1" dur="1.6s" repeatCount="indefinite"/></circle>
   <text x="26" y="18" font-family="{MONO}" font-size="12" font-weight="700" letter-spacing="1" fill="#fff">LIVE</text>
 </g>
 <!-- terminal card -->
 <g transform="translate(676,296)" filter="url(#sh)">
-  <rect width="250" height="98" rx="14" fill="#0B1F15"/>
-  <circle cx="18" cy="17" r="4" fill="#4ADE80"/><circle cx="31" cy="17" r="4" fill="#33443A"/><circle cx="44" cy="17" r="4" fill="#33443A"/>
-  <text x="18" y="52" font-family="{MONO}" font-size="15" fill="#4ADE80">$ <tspan fill="#ECFDF3">whoami</tspan></text>
-  <text x="18" y="78" font-family="{MONO}" font-size="14" fill="#A7F3D0">full-stack · iot · ai/ml<tspan class="blink" fill="#4ADE80">▍</tspan></text>
+  <rect width="250" height="98" rx="14" fill="{T['term']}" stroke="{T['chip']}" stroke-width="1.5"/>
+  <circle cx="18" cy="17" r="4" fill="{T['term_accent']}"/><circle cx="31" cy="17" r="4" fill="{T['term_dim']}"/><circle cx="44" cy="17" r="4" fill="{T['term_dim']}"/>
+  <text x="18" y="52" font-family="{MONO}" font-size="15" fill="{T['term_accent']}">$ <tspan fill="{T['term_ink']}">whoami</tspan></text>
+  <text x="18" y="78" font-family="{MONO}" font-size="14" fill="{T['term_ink']}">full-stack · iot · ai/ml<tspan class="blink" fill="{T['term_accent']}">▍</tspan></text>
 </g>
 <g fill="{T['green']}">
   <path class="tw" d="M1140 48 l5 14 14 5 -14 5 -5 14 -5 -14 -14 -5 14 -5z"/>
@@ -132,17 +132,17 @@ def hero():
 
 # ═════════════════════════ SECTION HEADERS ═════════════════════════
 def header(num, title, sub):
-    W, H = 1200, 104
+    W, H = 1200, 168
     tw = W_(title, 30, 0.56)
     sw = len(sub) * (14 * 0.6 + 1.5)
-    return svg(W, H, f"{num} {title}", f'''{panel(10, 12, W-20, 76, r=20)}
+    return svg(W, H, f"{num} {title}", f'''<g transform="translate(0,60)">{panel(10, 12, W-20, 76)}
 <rect x="10" y="12" width="7" height="76" rx="3.5" fill="{T['green']}" clip-path="url(#hc)"/>
 <rect x="34" y="28" width="44" height="44" rx="12" fill="{T['mint']}"/>
 <text x="56" y="56" text-anchor="middle" font-family="{MONO}" font-size="16" font-weight="700" fill="{T['deep']}">{num}</text>
 <text x="96" y="61" font-family="{SANS}" font-size="30" font-weight="800" letter-spacing="-0.5" fill="{T['ink']}">{esc(title)}</text>
 <line x1="{96+tw+24:.0f}" y1="50" x2="{W-34-sw-46:.0f}" y2="50" stroke="{T['border']}" stroke-width="1.5" stroke-dasharray="3 6"/>
-<rect x="{W-34-sw-28:.0f}" y="36" width="{sw+28:.0f}" height="28" rx="14" fill="{T['mint2']}" stroke="#CBEBD5" stroke-width="1.2"/>
-<text x="{W-34-14:.0f}" y="55" text-anchor="end" font-family="{MONO}" font-size="14" letter-spacing="1.5" fill="{T['deep']}">{esc(sub.upper())}</text>''', extra_defs='<clipPath id="hc"><rect x="10" y="12" width="1180" height="76" rx="20"/></clipPath>')
+<rect x="{W-34-sw-28:.0f}" y="36" width="{sw+28:.0f}" height="28" rx="14" fill="{T['mint2']}" stroke="{T['chip']}" stroke-width="1.2"/>
+<text x="{W-34-14:.0f}" y="55" text-anchor="end" font-family="{MONO}" font-size="14" letter-spacing="1.5" fill="{T['deep']}">{esc(sub.upper())}</text></g>''', extra_defs='<clipPath id="hc"><rect x="10" y="12" width="1180" height="76" rx="16"/></clipPath>')
 
 HEADERS = [("01", "At a glance", "who I am"), ("02", "Selected work", "things I've built"),
            ("03", "Tech stack", "what I build with"), ("04", "Skills", "levels & learning"),
@@ -177,9 +177,9 @@ def glance():
         hl = i == 3
         out += panel(x, 14, tw, 182, fill=T["mint2"] if hl else T["bg"])
         if hl:
-            out += f'<rect x="{x}" y="14" width="{tw}" height="182" rx="22" fill="none" stroke="#86EFAC" stroke-width="1.5"/>'
-        out += f'<rect x="{x+24}" y="38" width="48" height="48" rx="14" fill="{T["green"] if hl else T["mint"]}"/>'
-        out += f'<g transform="translate({x+48},62)">{icon(ic, "#FFFFFF" if hl else T["deep"])}</g>'
+            out += f'<rect x="{x}" y="14" width="{tw}" height="182" rx="16" fill="none" stroke="{T["green"]}" stroke-opacity=".6" stroke-width="1.5"/>'
+        out += f'<rect x="{x+24}" y="38" width="48" height="48" rx="14" fill="{T["fill"] if hl else T["mint"]}"/>'
+        out += f'<g transform="translate({x+48},62)">{icon(ic, T["on"] if hl else T["deep"])}</g>'
         out += f'<text x="{x+24}" y="118" font-family="{MONO}" font-size="13" letter-spacing="1.6" fill="{T["green"]}">{k}</text>'
         out += f'<text x="{x+24}" y="146" font-family="{SANS}" font-size="22" font-weight="800" fill="{T["ink"]}">{esc(t)}</text>'
         out += f'<text x="{x+24}" y="169" font-family="{SANS}" font-size="15.5" fill="{T["muted"]}">{esc(s)}</text>'
@@ -187,7 +187,7 @@ def glance():
 
 # ═════════════════════════════ PROJECT ILLUSTRATIONS ═════════════════════════════
 def frame(inner, w=170, h=150):
-    return f'''<rect width="{w}" height="{h}" rx="14" fill="{T['bg']}" stroke="{T['border']}" stroke-width="1.5" filter="url(#sh)"/>
+    return f'''<rect width="{w}" height="{h}" rx="14" fill="{T['panel']}" stroke="{T['border']}" stroke-width="1.5" filter="url(#sh)"/>
 <line x1="0" y1="30" x2="{w}" y2="30" stroke="{T['line']}" stroke-width="1.5"/>
 <circle cx="18" cy="15" r="4" fill="{T['green']}"/><circle cx="32" cy="15" r="4" fill="{T['border']}"/><circle cx="46" cy="15" r="4" fill="{T['border']}"/>
 {inner}'''
@@ -243,12 +243,12 @@ def chips(items, x, y, maxw):
         w = W_(it, 14, 0.6) + 22
         if cx + w > x + maxw:
             break
-        out.append(f'<rect x="{cx:.0f}" y="{y}" width="{w:.0f}" height="30" rx="8" fill="{T["mint2"]}" stroke="#CBEBD5" stroke-width="1.2"/>'
+        out.append(f'<rect x="{cx:.0f}" y="{y}" width="{w:.0f}" height="30" rx="8" fill="{T["mint2"]}" stroke="{T['chip']}" stroke-width="1.2"/>'
                    f'<text x="{cx + w/2:.0f}" y="{y+20}" text-anchor="middle" font-family="{MONO}" font-size="14" fill="{T["deep"]}">{esc(it)}</text>')
         cx += w + 8
     return "".join(out)
 
-def card(num, kicker, title, desc, tech, ill, cta="View repo", W=590, H=300, wrap=34, badge=None, ill_w=170, private=False):
+def card(num, kicker, title, desc, tech, ill, cta="View repo", W=600, H=312, wrap=34, badge=None, ill_w=170, private=False):
     if private:
         cta = "Private repo"
     lines = textwrap.wrap(desc, wrap)[:3]
@@ -263,10 +263,10 @@ def card(num, kicker, title, desc, tech, ill, cta="View repo", W=590, H=300, wra
                 f'stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></g>')
     b = ""
     if badge:
-        bw = W_(badge, 12, 0.62) + 40
-        b = (f'<g transform="translate({32 + W_(kicker.upper(), 14, 0.6) + 2.0*len(kicker) + 14:.0f},34)"><rect width="{bw:.0f}" height="26" rx="13" fill="{T["green"]}"/>'
-             f'<path transform="translate(16,13)" d="{"M0 -6 L1.8 -1.8 L6 0 L1.8 1.8 L0 6 L-1.8 1.8 L-6 0 L-1.8 -1.8 Z"}" fill="#fff"/>'
-             f'<text x="28" y="17.5" font-family="{MONO}" font-size="12" font-weight="700" letter-spacing="1" fill="#fff">{esc(badge)}</text></g>')
+        bw = W_(badge, 12, 0.62) + 52
+        b = (f'<g transform="translate({32 + W_(kicker.upper(), 14, 0.6) + 2.0*len(kicker) + 14:.0f},34)"><rect width="{bw:.0f}" height="26" rx="13" fill="{T["fill"]}"/>'
+             f'<path transform="translate(16,13)" d="{"M0 -6 L1.8 -1.8 L6 0 L1.8 1.8 L0 6 L-1.8 1.8 L-6 0 L-1.8 -1.8 Z"}" fill="{T["on"]}"/>'
+             f'<text x="28" y="17.5" font-family="{MONO}" font-size="12" font-weight="700" letter-spacing="1" fill="{T["on"]}">{esc(badge)}</text></g>')
     body = f'''{panel(10, 10, W-20, H-24)}
 <text x="32" y="52" font-family="{MONO}" font-size="14" letter-spacing="2" fill="{T['green']}">{esc(kicker.upper())}</text>{b}
 <text x="30" y="98" font-family="{SANS}" font-size="35" font-weight="800" letter-spacing="-0.8" fill="{T['ink']}">{esc(title)}</text>
@@ -318,15 +318,15 @@ def stack():
         x = 290
         for it in items:
             w = W_(it, 15, 0.6) + 28
-            out += (f'<rect x="{x:.0f}" y="{y+9}" width="{w:.0f}" height="34" rx="9" fill="{T["bg"]}" stroke="{T["border"]}" stroke-width="1.5"/>'
+            out += (f'<rect x="{x:.0f}" y="{y+9}" width="{w:.0f}" height="34" rx="9" fill="{T["panel"]}" stroke="{T["border"]}" stroke-width="1.5"/>'
                     f'<text x="{x + w/2:.0f}" y="{y+31}" text-anchor="middle" font-family="{MONO}" font-size="15" fill="{T["ink"]}">{esc(it)}</text>')
             x += w + 10
         for it in learning:
             w = W_(it, 15, 0.6) + 28 + 84
             out += (f'<rect x="{x:.0f}" y="{y+9}" width="{w:.0f}" height="34" rx="9" fill="{T["mint2"]}" stroke="{T["green"]}" stroke-width="1.5" stroke-dasharray="4 4"/>'
                     f'<text x="{x + 14:.0f}" y="{y+31}" font-family="{MONO}" font-size="15" fill="{T["deep"]}">{esc(it)}</text>'
-                    f'<rect x="{x + w - 82:.0f}" y="{y+16}" width="70" height="20" rx="10" fill="{T["green"]}"/>'
-                    f'<text x="{x + w - 47:.0f}" y="{y+30}" text-anchor="middle" font-family="{MONO}" font-size="11" font-weight="700" fill="#fff">LEARNING</text>')
+                    f'<rect x="{x + w - 82:.0f}" y="{y+16}" width="70" height="20" rx="10" fill="{T["fill"]}"/>'
+                    f'<text x="{x + w - 47:.0f}" y="{y+30}" text-anchor="middle" font-family="{MONO}" font-size="11" font-weight="700" fill="{T["on"]}">LEARNING</text>')
             x += w + 10
     return svg(W, H, "Tech stack: " + "; ".join(f"{c}: {', '.join(a+b)}" for _, c, a, b in STACK), out)
 
@@ -355,7 +355,7 @@ def bars():
                 if j < n:
                     o += f'<rect class="bar" style="animation-delay:{0.12*i + 0.1*j:.2f}s" {bar} fill="{fill}"/>'
         return o
-    defs = f'''<pattern id="stripe" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="10" height="10" fill="#4ADE80"/><rect width="4" height="10" fill="{T['green']}"/></pattern>'''
+    defs = f'''<pattern id="stripe" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="10" height="10" fill="{T['green']}"/><rect width="4" height="10" fill="{T['solid']}"/></pattern>'''
     style = '''.bar { animation: in .9s cubic-bezier(.2,.8,.2,1) both; }
 @keyframes in { from { opacity: 0; transform: translateX(-16px); } to { opacity: 1; transform: translateX(0); } }'''
     body = (col(10, "Languages", "WHAT I SHIP WITH", LANGS, LANG_STEPS, 58, T["green"])
@@ -381,17 +381,17 @@ def journey():
     for i, (k, t, s1, s2, st) in enumerate(STEPS):
         cx = 40 + colw*(i + .5)
         if st == "done":
-            out += f'<circle cx="{cx:.0f}" cy="{y}" r="13" fill="{T["green"]}"/><path d="M{cx-5:.0f} {y} l4 4 7 -8" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>'
+            out += f'<circle cx="{cx:.0f}" cy="{y}" r="13" fill="{T["fill"]}"/><path d="M{cx-5:.0f} {y} l4 4 7 -8" fill="none" stroke="{T["on"]}" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>'
         elif st == "now":
             out += f'<circle class="pulse" cx="{cx:.0f}" cy="{y}" r="13" fill="{T["green"]}"/><circle cx="{cx:.0f}" cy="{y}" r="16" fill="{T["bg"]}" stroke="{T["green"]}" stroke-width="3"/><circle cx="{cx:.0f}" cy="{y}" r="8" fill="{T["green"]}"/>'
         elif st == "next":
             out += f'<circle cx="{cx:.0f}" cy="{y}" r="13" fill="{T["mint"]}" stroke="{T["green"]}" stroke-width="2.5"/>'
         else:
             out += f'<circle cx="{cx:.0f}" cy="{y}" r="13" fill="{T["bg"]}" stroke="{T["green"]}" stroke-width="2.5" stroke-dasharray="4 4"/><g transform="translate({cx:.0f},{y}) scale(.55)">{icon("spark", T["green"])}</g>'
-        kc = T["bg"] if st == "now" else T["green"]
+        kc = T["on"] if st == "now" else T["green"]
         kw = W_(k, 13, 0.62) + 22
         if st == "now":
-            out += f'<rect x="{cx - kw/2:.0f}" y="40" width="{kw:.0f}" height="24" rx="12" fill="{T["green"]}"/>'
+            out += f'<rect x="{cx - kw/2:.0f}" y="40" width="{kw:.0f}" height="24" rx="12" fill="{T["fill"]}"/>'
         out += f'<text x="{cx:.0f}" y="57" text-anchor="middle" font-family="{MONO}" font-size="13" font-weight="700" letter-spacing="1.6" fill="{kc}">{k}</text>'
         out += f'<text x="{cx:.0f}" y="146" text-anchor="middle" font-family="{SANS}" font-size="19" font-weight="800" fill="{T["ink"]}">{esc(t)}</text>'
         out += f'<text x="{cx:.0f}" y="174" text-anchor="middle" font-family="{SANS}" font-size="15" fill="{T["muted"]}">{esc(s1)}</text>'
@@ -404,19 +404,16 @@ def journey():
 # ═════════════════════════════ FOOTER CTA ═════════════════════════════
 def footer():
     W, H = 1200, 220
-    defs = f'''<linearGradient id="fg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="{T['green']}"/><stop offset="1" stop-color="{T['deep']}"/></linearGradient>
-<pattern id="fd" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.5" fill="#fff" fill-opacity=".14"/></pattern>
-<clipPath id="fc"><rect x="10" y="10" width="{W-20}" height="{H-28}" rx="26"/></clipPath>'''
-    body = f'''<rect x="10" y="10" width="{W-20}" height="{H-28}" rx="26" fill="url(#fg)" filter="url(#sh)"/>
-<g clip-path="url(#fc)"><rect x="700" width="500" height="{H}" fill="url(#fd)"/><circle cx="1110" cy="40" r="140" fill="#fff" fill-opacity=".06"/><circle cx="1150" cy="200" r="90" fill="#fff" fill-opacity=".05"/></g>
-<text x="56" y="72" font-family="{MONO}" font-size="15" letter-spacing="2" fill="#BBF7D0">LET'S CONNECT</text>
-<text x="54" y="122" font-family="{SANS}" font-size="40" font-weight="800" letter-spacing="-1" fill="#fff">Have an idea or a project in mind?</text>
-<text x="56" y="160" font-family="{SANS}" font-size="20" fill="#DCFCE7">I'd love to hear about it. Drop me a message.</text>
+    defs = f'''<linearGradient id="fg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="{T['mint']}"/><stop offset="1" stop-color="{T['bg']}" stop-opacity="{T['card_op']}"/></linearGradient>'''
+    body = f'''<rect x="10" y="10" width="{W-20}" height="{H-28}" rx="16" fill="url(#fg)" stroke="{T['chip']}" stroke-width="1.5"/>
+<text x="56" y="72" font-family="{MONO}" font-size="15" letter-spacing="2" fill="{T['green']}">LET'S CONNECT</text>
+<text x="54" y="122" font-family="{SANS}" font-size="40" font-weight="800" letter-spacing="-1" fill="{T['ink']}">Have an idea or a project in mind?</text>
+<text x="56" y="160" font-family="{SANS}" font-size="20" fill="{T['body']}">I'd love to hear about it. Drop me a message.</text>
 <g transform="translate(860,86)">
-  <rect width="290" height="56" rx="14" fill="#fff"/>
-  <g transform="translate(34,28)">{BTN_ICONS["email"](T["green"])}</g>
-  <text x="62" y="35" font-family="{MONO}" font-size="16" font-weight="700" fill="{T['deep']}">Say hello</text>
-  <g class="arrow"><path d="M232 28 h18 M243 20 l8 8 -8 8" fill="none" stroke="{T['green']}" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></g>
+  <rect width="290" height="56" rx="10" fill="{T['fill']}"/>
+  <g transform="translate(34,28)">{BTN_ICONS["email"](T["on"])}</g>
+  <text x="62" y="35" font-family="{MONO}" font-size="16" font-weight="700" fill="{T['on']}">Say hello</text>
+  <g class="arrow"><path d="M232 28 h18 M243 20 l8 8 -8 8" fill="none" stroke="{T['on']}" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></g>
 </g>'''
     style = '.arrow { animation: ar 2.2s ease-in-out infinite; } @keyframes ar { 0%,100% { transform: translateX(0); } 50% { transform: translateX(5px); } }'
     return svg(W, H, "Let's connect — email Madusha", body, defs, style)
@@ -429,30 +426,61 @@ BTN_ICONS = {
     "email": lambda c: f'<rect x="-10" y="-7" width="20" height="14" rx="2.5" fill="none" stroke="{c}" stroke-width="2"/><path d="M-9 -6 L0 1 L9 -6" fill="none" stroke="{c}" stroke-width="2" stroke-linejoin="round"/>',
 }
 def button(key, label, primary):
-    w = 50 + W_(label, 15, 0.62) + 28
-    fill, txt, ic = (T["green"], "#FFFFFF", "#FFFFFF") if primary else (T["bg"], T["ink"], T["green"])
+    W, H = 300, 72
+    fill, txt, ic = (T["fill"], T["on"], T["on"]) if primary else (T["panel"], T["ink"], T["green"])
     f = BTN_ICONS[key]
     icn = f(ic, fill) if key in ("linkedin", "youtube") else f(ic)
-    body = (f'<rect x="4" y="2" width="{w-8:.0f}" height="46" rx="12" fill="{fill}" stroke="{T["green"] if primary else T["border"]}" stroke-width="1.5" filter="url(#sh)"/>'
-            f'<g transform="translate(30,25)">{icn}</g>'
-            f'<text x="50" y="30.5" font-family="{MONO}" font-size="15" font-weight="700" letter-spacing="1.5" fill="{txt}">{label}</text>')
-    return svg(int(w), 58, label.title(), body)
+    x = (W - W_(label, 16, 0.6) - 1.5 * len(label) - 32) / 2
+    return svg(W, H, label.title(), f'''<rect x="10" y="10" width="{W-20}" height="52" rx="10" fill="{fill}" stroke="{T["fill"] if primary else T["border"]}" stroke-width="1.5"/>
+<g transform="translate({x + 9:.0f},36)">{icn}</g>
+<text x="{x + 32:.0f}" y="41.5" font-family="{MONO}" font-size="16" font-weight="700" letter-spacing="1.5" fill="{txt}">{label}</text>''')
+
+# ═════════════════════════════ INTRO ═════════════════════════════
+TYPED = ["Full-stack developer — React · Node · FastAPI", "IoT builder — ESP32 · LoRa · Firebase",
+         "AI/ML learner — Python · PyTorch", "Logistics & distribution system — Team Nexus @ UoM"]
+def intro():
+    W, H = 1200, 168
+    ch, each, loop = 14.4, 4.5, 4.5 * len(TYPED)
+    lines, clips, css = "", "", ""
+    for i, t in enumerate(TYPED):
+        n, w = len(t), len(t) * ch
+        x, a = (W - w) / 2, 100 * i * each / loop
+        on, off, end = a + 100 * 1.8 / loop, a + 100 * 4.2 / loop, a + 100 * each / loop
+        clips += f'<clipPath id="t{i}"><rect class="t{i}" x="{x:.1f}" y="30" width="{w:.1f}" height="44"/></clipPath>'
+        css += (f"@keyframes t{i}{{0%,{a:.2f}%{{transform:scaleX(0);animation-timing-function:steps({n})}}{on:.2f}%,{off:.2f}%{{transform:scaleX(1);animation-timing-function:step-end}}"
+                f"{min(end, 100):.2f}%,100%{{transform:scaleX(0)}}}}.t{i}{{animation:t{i} {loop}s infinite;transform-box:fill-box;transform-origin:left}}")
+        lines += f'<text class="l{i}" clip-path="url(#t{i})" x="{x:.1f}" y="60" textLength="{w:.1f}" font-family="{MONO}" font-size="24" font-weight="600" fill="{T["green"]}">{esc(t)}</text>'
+    # without animation only the first line shows
+    css += "@media (prefers-reduced-motion:reduce){.l1,.l2,.l3{display:none}}"
+    say = f'font-family="{SANS}" font-size="22" text-anchor="middle" fill="{T["body"]}"'
+    b = f'font-weight="700" fill="{T["ink"]}"'
+    return svg(W, H, "Full-stack and IoT developer, IT undergraduate at the University of Moratuwa, Sri Lanka", f'''{lines}
+<text x="600" y="112" {say}><tspan {b}>Full-stack &amp; IoT developer</tspan> · IT undergraduate at the <tspan {b}>University of Moratuwa</tspan>, Sri Lanka</text>
+<text x="600" y="146" {say}>I build products end to end, from hardware and backend logic to the interfaces people actually use.</text>''', clips, css)
 
 # ═════════════════════════════ WRITE ═════════════════════════════
-write("hero.svg", hero())
-for n, t, s in HEADERS:
-    write(f"section-{n}.svg", header(n, t, s))
-write("glance.svg", glance())
-for f, num, k, t, d, tech, ill in PROJECTS:
-    write(f"card-{f}.svg", card(num, k, t, d, tech, ill(), private=f in PRIVATE))
-write("card-logistics.svg", card("01", "Team project · IN2901 · UoM", "Smart Logistics & Delivery Platform",
-      "Built with Team Nexus. I own the Dispatch & Fleet Management module, including its cross-module API contract with shipments, with supervisor and industry-mentor guidance.",
-      ["Spring Boot 3", "Java 21", "React + TS", "React Native", "PostgreSQL", "Redis", "RabbitMQ"],
-      ill_logistics(), cta="View organisation", W=1200, H=300, wrap=72, badge="IN PROGRESS", ill_w=236))
-write("stack.svg", stack())
-write("skills.svg", bars())
-write("journey.svg", journey())
-write("footer.svg", footer())
-for i, (k, lbl) in enumerate([("portfolio", "PORTFOLIO"), ("linkedin", "LINKEDIN"), ("youtube", "YOUTUBE"), ("email", "EMAIL")]):
-    write(f"btn-{k}.svg", button(k, lbl, i == 0))
-print("ok", len(os.listdir(OUT)))
+for f in glob.glob(os.path.join(ROOT, "*", "*.svg")):
+    os.remove(f)
+for mode, colours in THEMES.items():
+    T.clear()
+    T.update(colours)
+    OUT = os.path.join(ROOT, mode)
+    os.makedirs(OUT, exist_ok=True)
+    write("hero.svg", hero())
+    write("intro.svg", intro())
+    for n, t, s in HEADERS:
+        write(f"section-{n}.svg", header(n, t, s))
+    write("glance.svg", glance())
+    for f, num, k, t, d, tech, ill in PROJECTS:
+        write(f"card-{f}.svg", card(num, k, t, d, tech, ill(), private=f in PRIVATE))
+    write("card-logistics.svg", card("01", "Team project · IN2901 · UoM", "Smart Logistics & Delivery Platform",
+          "Built with Team Nexus. I own the Dispatch & Fleet Management module, including its cross-module API contract with shipments, with supervisor and industry-mentor guidance.",
+          ["Spring Boot 3", "Java 21", "React + TS", "React Native", "PostgreSQL", "Redis", "RabbitMQ"],
+          ill_logistics(), cta="View organisation", W=1200, H=312, wrap=72, badge="IN PROGRESS", ill_w=236))
+    write("stack.svg", stack())
+    write("skills.svg", bars())
+    write("journey.svg", journey())
+    write("footer.svg", footer())
+    for i, (k, lbl) in enumerate([("portfolio", "PORTFOLIO"), ("linkedin", "LINKEDIN"), ("youtube", "YOUTUBE"), ("email", "EMAIL")]):
+        write(f"btn-{k}.svg", button(k, lbl, i == 0))
+    print(mode, len(os.listdir(OUT)))
