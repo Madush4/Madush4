@@ -30,9 +30,8 @@
 <p>
   <a href="https://github.com/Madush4/FlashGig"><img src="./img/card-flashgig.svg" width="49%" alt="FlashGig"></a>
   <a href="https://github.com/Madush4/DevPulse"><img src="./img/card-devpulse.svg" width="49%" alt="DevPulse"></a>
-  <a href="https://github.com/Madush4/Smart-Elephant-Detective-Project"><img src="./img/card-elephant-guard.svg" width="49%" alt="Elephant Guard"></a>
-  <!-- TODO: replace with the SmartGov repo URL -->
-  <a href="https://github.com/Madush4?tab=repositories"><img src="./img/card-smartgov.svg" width="49%" alt="SmartGov"></a>
+  <img src="./img/card-elephant-guard.svg" width="49%" alt="Elephant Guard (private repo)">
+  <img src="./img/card-smartgov.svg" width="49%" alt="SmartGov (private repo)">
 </p>
 
 <br>

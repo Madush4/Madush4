@@ -248,10 +248,19 @@ def chips(items, x, y, maxw):
         cx += w + 8
     return "".join(out)
 
-def card(num, kicker, title, desc, tech, ill, cta="View repo", W=590, H=300, wrap=34, badge=None, ill_w=170):
+def card(num, kicker, title, desc, tech, ill, cta="View repo", W=590, H=300, wrap=34, badge=None, ill_w=170, private=False):
+    if private:
+        cta = "Private repo"
     lines = textwrap.wrap(desc, wrap)[:3]
     d = "".join(f'<text x="32" y="{140 + i*25}" font-family="{SANS}" font-size="17.5" fill="{T["muted"]}">{esc(l)}</text>' for i, l in enumerate(lines))
     ctaw = W_(cta, 15, 0.6) + 30
+    ctac = T["muted"] if private else T["green"]
+    if private:
+        mark = (f'<g transform="translate({ctaw-14:.0f},15)"><rect x="-7" y="-2" width="14" height="11" rx="2.5" fill="{ctac}"/>'
+                f'<path d="M-4 -2 V-5 a4 4 0 0 1 8 0 V-2" fill="none" stroke="{ctac}" stroke-width="2.2"/></g>')
+    else:
+        mark = (f'<g class="arrow"><path d="M{ctaw-22:.0f} 15 h12 M{ctaw-15:.0f} 9 l6 6 -6 6" fill="none" stroke="{T["green"]}" '
+                f'stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></g>')
     b = ""
     if badge:
         bw = W_(badge, 12, 0.62) + 40
@@ -265,13 +274,14 @@ def card(num, kicker, title, desc, tech, ill, cta="View repo", W=590, H=300, wra
 <line x1="32" y1="{H-82}" x2="{W-32}" y2="{H-82}" stroke="{T['line']}" stroke-width="1.5"/>
 {chips(tech, 32, H-66, W-64-ctaw-20)}
 <g transform="translate({W-32-ctaw:.0f},{H-66})">
-  <text x="0" y="20" font-family="{MONO}" font-size="15" font-weight="700" fill="{T['green']}">{esc(cta)}</text>
-  <g class="arrow"><path d="M{ctaw-22:.0f} 15 h12 M{ctaw-15:.0f} 9 l6 6 -6 6" fill="none" stroke="{T['green']}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></g>
+  <text x="0" y="20" font-family="{MONO}" font-size="15" font-weight="700" fill="{ctac}">{esc(cta)}</text>
+  {mark}
 </g>
 <text x="{W-32}" y="{H-96}" text-anchor="end" font-family="{MONO}" font-size="13" fill="{T['muted']}" fill-opacity=".7">{num}</text>
 <g transform="translate({W-ill_w-32},30)">{ill}</g>'''
     return svg(W, H, f"{title} — {desc}", body, style=ANIM)
 
+PRIVATE = {"elephant-guard", "smartgov"}   # no public repo: the card says so and the README does not link it
 PROJECTS = [
     ("flashgig", "02", "Full-stack · Gig platform", "FlashGig",
      "A microwork marketplace where providers post short gigs and workers apply in minutes.",
@@ -434,7 +444,7 @@ for n, t, s in HEADERS:
     write(f"section-{n}.svg", header(n, t, s))
 write("glance.svg", glance())
 for f, num, k, t, d, tech, ill in PROJECTS:
-    write(f"card-{f}.svg", card(num, k, t, d, tech, ill()))
+    write(f"card-{f}.svg", card(num, k, t, d, tech, ill(), private=f in PRIVATE))
 write("card-logistics.svg", card("01", "Team project · IN2901 · UoM", "Smart Logistics & Delivery Platform",
       "Built with Team Nexus. I own the Dispatch & Fleet Management module, including its cross-module API contract with shipments, with supervisor and industry-mentor guidance.",
       ["Spring Boot 3", "Java 21", "React + TS", "React Native", "PostgreSQL", "Redis", "RabbitMQ"],
