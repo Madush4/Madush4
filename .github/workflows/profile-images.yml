@@ -1,4 +1,7 @@
-name: Update GitHub stats cards
+name: Update profile images
+
+# Builds the images that change with GitHub activity and publishes them to the
+# `output` branch as a single commit, so `main` only holds real commits.
 
 on:
   schedule:
@@ -6,38 +9,52 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: [".github/workflows/stats-cards.yml"]
+    paths:
+      - ".github/workflows/profile-images.yml"
+      - "tools/generate_breakout.py"
 
 permissions:
   contents: write
 
+concurrency:
+  group: profile-images
+  cancel-in-progress: true
+
 jobs:
-  cards:
+  images:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
 
+      - name: Breakout contribution map
+        run: python3 tools/generate_breakout.py --user "$GITHUB_REPOSITORY_OWNER" --out dist/breakout.svg
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      # fail_on_error keeps the last good images online instead of publishing an error card
       - name: Stats card
         uses: stats-organization/github-readme-stats-action@v2
         with:
           card: stats
           options: username=${{ github.repository_owner }}&show_icons=true&include_all_commits=true&card_width=495&custom_title=GitHub%20stats&border_radius=16&bg_color=FFFFFF&title_color=166534&text_color=33443A&icon_color=16A34A&ring_color=16A34A&border_color=DCEBE1
-          path: img/github-stats.svg
+          path: dist/github-stats.svg
           token: ${{ secrets.GITHUB_TOKEN }}
+          fail_on_error: "true"
 
       - name: Top languages card
         uses: stats-organization/github-readme-stats-action@v2
         with:
           card: top-langs
           options: username=${{ github.repository_owner }}&layout=compact&langs_count=8&hide=html,css&card_width=1000&border_radius=16&bg_color=FFFFFF&title_color=166534&text_color=33443A&border_color=DCEBE1
-          path: img/top-langs.svg
+          path: dist/top-langs.svg
           token: ${{ secrets.GITHUB_TOKEN }}
+          fail_on_error: "true"
 
-      - name: Commit cards
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add img/github-stats.svg img/top-langs.svg
-          git commit -m "Update GitHub stats cards" || exit 0
-          git pull --rebase
-          git push
+      - name: Publish to the output branch
+        uses: crazy-max/ghaction-github-pages@v4
+        with:
+          target_branch: output
+          build_dir: dist
+          jekyll: false
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

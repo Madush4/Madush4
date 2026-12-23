@@ -165,19 +165,19 @@ def icon(kind, c):
 
 # ═════════════════════════════ AT A GLANCE ═════════════════════════════
 def glance():
-    W, H = 1200, 200
+    W, H = 1200, 214
     tiles = [("cap", "STUDYING", "IT Undergraduate", "University of Moratuwa"),
              ("code", "BUILDING", "Full-stack + IoT", "Web, mobile & ESP32/LoRa"),
              ("team", "COLLABORATING", "Team Nexus", "IN2901 logistics platform"),
              ("spark", "EXPLORING", "AI / ML", "Python, PyTorch & models")]
-    tw, gap = 277, 17
+    tw, gap = 283, 16
     out = ""
     for i, (ic, k, t, s) in enumerate(tiles):
         x = 10 + i * (tw + gap)
         hl = i == 3
-        out += panel(x, 14, tw, 168, fill=T["mint2"] if hl else T["bg"])
+        out += panel(x, 14, tw, 182, fill=T["mint2"] if hl else T["bg"])
         if hl:
-            out += f'<rect x="{x}" y="14" width="{tw}" height="168" rx="22" fill="none" stroke="#86EFAC" stroke-width="1.5"/>'
+            out += f'<rect x="{x}" y="14" width="{tw}" height="182" rx="22" fill="none" stroke="#86EFAC" stroke-width="1.5"/>'
         out += f'<rect x="{x+24}" y="38" width="48" height="48" rx="14" fill="{T["green"] if hl else T["mint"]}"/>'
         out += f'<g transform="translate({x+48},62)">{icon(ic, "#FFFFFF" if hl else T["deep"])}</g>'
         out += f'<text x="{x+24}" y="118" font-family="{MONO}" font-size="13" letter-spacing="1.6" fill="{T["green"]}">{k}</text>'
@@ -321,35 +321,37 @@ def stack():
     return svg(W, H, "Tech stack: " + "; ".join(f"{c}: {', '.join(a+b)}" for _, c, a, b in STACK), out)
 
 # ═════════════════════════════ SKILL BARS ═════════════════════════════
-LANGS = [("JavaScript", 85), ("TypeScript", 72), ("SQL", 70), ("Java", 65), ("C", 60), ("Python", 50)]
-LEARN = [("Python · NumPy · Pandas", 45), ("Machine Learning fundamentals", 35), ("PyTorch", 25), ("Deep Learning", 15)]
-def level(p):
-    return "Advanced" if p >= 80 else "Proficient" if p >= 65 else "Intermediate" if p >= 45 else "Learning"
+# Steps out of 4. Languages and learning topics each have their own names for the steps.
+LANG_STEPS = ["Learning", "Intermediate", "Proficient", "Advanced"]
+LEARN_STEPS = ["Exploring", "Building basics", "Practising", "Comfortable"]
+LANGS = [("JavaScript", 4), ("TypeScript", 3), ("SQL", 3), ("Java", 3), ("C", 2), ("Python", 2)]
+LEARN = [("Python · NumPy · Pandas", 3), ("Machine Learning fundamentals", 2), ("PyTorch", 2), ("Deep Learning", 1)]
 def bars():
-    W, H = 1200, 480
-    colw = 585
-    def col(x, title, sub, items, learning):
+    W, H = 1200, 496
+    colw = 582
+    def col(x, title, sub, items, steps, step, fill):
         o = panel(x, 10, colw, H-24)
         o += f'<text x="{x+32}" y="54" font-family="{MONO}" font-size="14" letter-spacing="2" fill="{T["green"]}">{esc(sub)}</text>'
         o += f'<text x="{x+32}" y="90" font-family="{SANS}" font-size="28" font-weight="800" fill="{T["ink"]}">{esc(title)}</text>'
-        step = 58 if not learning else 96
-        for i, (lbl, p) in enumerate(items):
+        gap = 8
+        seg = (colw - 64 - 3 * gap) / 4
+        for i, (lbl, n) in enumerate(items):
             y = 138 + i * step
-            bw = colw - 64
             o += f'<text x="{x+32}" y="{y}" font-family="{SANS}" font-size="17.5" font-weight="700" fill="{T["ink"]}">{esc(lbl)}</text>'
-            tag = level(p) if not learning else "in progress"
-            o += f'<text x="{x+colw-32}" y="{y}" text-anchor="end" font-family="{MONO}" font-size="14" fill="{T["muted"]}">{tag} · <tspan fill="{T["deep"]}" font-weight="700">{p}%</tspan></text>'
-            o += f'<rect x="{x+32}" y="{y+11}" width="{bw}" height="10" rx="5" fill="{T["track"]}"/>'
-            fill = "url(#gr)" if not learning else "url(#stripe)"
-            o += f'<rect class="bar" style="animation-delay:{0.12*i:.2f}s" x="{x+32}" y="{y+11}" width="{bw*p/100:.0f}" height="10" rx="5" fill="{fill}"/>'
-            o += f'<circle class="bar" style="animation-delay:{0.12*i:.2f}s" cx="{x+32+bw*p/100:.0f}" cy="{y+16}" r="7" fill="{T["bg"]}" stroke="{T["green"]}" stroke-width="3"/>'
+            o += f'<text x="{x+colw-32}" y="{y}" text-anchor="end" font-family="{MONO}" font-size="14" font-weight="700" fill="{T["deep"]}">{esc(steps[n-1])}</text>'
+            for j in range(4):
+                bar = f'x="{x+32+j*(seg+gap):.1f}" y="{y+11}" width="{seg:.1f}" height="10" rx="5"'
+                o += f'<rect {bar} fill="{T["track"]}"/>'
+                if j < n:
+                    o += f'<rect class="bar" style="animation-delay:{0.12*i + 0.1*j:.2f}s" {bar} fill="{fill}"/>'
         return o
-    defs = f'''<linearGradient id="gr" x1="0" x2="1"><stop offset="0" stop-color="#4ADE80"/><stop offset="1" stop-color="{T['green']}"/></linearGradient>
-<pattern id="stripe" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="10" height="10" fill="#4ADE80"/><rect width="4" height="10" fill="{T['green']}"/></pattern>'''
-    style = '''.bar { animation: in 1.2s cubic-bezier(.2,.8,.2,1) both; }
-@keyframes in { from { opacity: 0; transform: translateX(-24px); } to { opacity: 1; transform: translateX(0); } }'''
-    body = col(10, "Languages", "WHAT I SHIP WITH", LANGS, False) + col(605, "Learning now", "THE AI/ML PATH", LEARN, True)
-    return svg(W, H, "Languages: " + ", ".join(f"{a} {b}%" for a, b in LANGS) + ". Learning now: " + ", ".join(f"{a} {b}%" for a, b in LEARN), body, defs, style)
+    defs = f'''<pattern id="stripe" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="10" height="10" fill="#4ADE80"/><rect width="4" height="10" fill="{T['green']}"/></pattern>'''
+    style = '''.bar { animation: in .9s cubic-bezier(.2,.8,.2,1) both; }
+@keyframes in { from { opacity: 0; transform: translateX(-16px); } to { opacity: 1; transform: translateX(0); } }'''
+    body = (col(10, "Languages", "WHAT I SHIP WITH", LANGS, LANG_STEPS, 58, T["green"])
+            + col(608, "Learning now", "THE AI/ML PATH", LEARN, LEARN_STEPS, 96, "url(#stripe)"))
+    say = lambda items, steps: ", ".join(f"{a} ({steps[n-1].lower()})" for a, n in items)
+    return svg(W, H, f"Languages: {say(LANGS, LANG_STEPS)}. Learning now: {say(LEARN, LEARN_STEPS)}", body, defs, style)
 
 # ═════════════════════════════ JOURNEY ═════════════════════════════
 STEPS = [("FOUNDATION", "IT @ UoM", "Programming, systems", "and databases", "done"),
